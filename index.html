@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Psiconecta · Conecta con tu bienestar</title>
+<meta name="description" content="Encuentra psicólogos verificados en Tacna y agenda tu cita presencial o virtual.">
+<meta name="theme-color" content="#0C3B40">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-32 0 515 515' fill='none' stroke='%2316B5BF' stroke-width='38'%3E%3Ccircle cx='226' cy='90' r='70'/%3E%3Cellipse cx='145' cy='353' rx='122' ry='141'/%3E%3Cellipse cx='306' cy='353' rx='122' ry='141'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+<style>
+/* ========= Marca: colores permitidos y subtonos ========= */
+:root{
+  --turquesa:#16B5BF; --turquesa-oscuro:#0A737A; --turquesa-suave:#E3F6F7;
+  --amarillo:#FFD28D; --amarillo-suave:#FFF1DA;
+  --tinta:#0C3B40; --gris-texto:#4A6468; --fondo:#FFFDF8;
+  /* subtonos */
+  --blanco:#FFFFFF; --linea:#CFE6E7; --borde-campo:#5E8A8F; --tinta-80:#1C5157;
+  --ocre:#8A4B00;            /* subtono oscuro de amarillo: errores */
+  --sombra:0 1px 2px rgba(12,59,64,.05),0 10px 30px -12px rgba(12,59,64,.18);
+  --sombra-alta:0 24px 60px -20px rgba(12,59,64,.35);
+  --r:16px; --r-g:24px; --pill:999px;
+  --fuente:Nunito,Candara,system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1rem/1.6 var(--fuente);color:var(--tinta);background:var(--fondo);overflow-x:hidden}
+h1,h2,h3,h4{margin:0 0 16px;line-height:1.12;letter-spacing:-.015em;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,3.75rem)}
+h2{font-size:clamp(1.6rem,3.6vw,2.5rem)}
+h3{font-size:1.2rem;letter-spacing:-.005em}
+h4{font-size:1rem;margin-bottom:8px}
+p{margin:0 0 16px;max-width:68ch}
+ul,ol{padding-left:20px}
+a{color:var(--turquesa-oscuro);text-underline-offset:3px}
+img{max-width:100%;display:block}
+svg{flex:none}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;border-radius:8px}
+.oscuro :focus-visible,footer :focus-visible{outline-color:var(--amarillo)}
+[hidden]{display:none!important}
+#main:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.salto{position:fixed;left:8px;top:-80px;z-index:100}
+.salto:focus{top:8px}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cont{width:100%;max-width:1200px;margin:0 auto;padding-inline:16px}
+@media(min-width:700px){.cont{padding-inline:32px}}
+.sec{padding-block:56px}
+@media(min-width:900px){.sec{padding-block:88px}}
+.suave{background:var(--turquesa-suave)}
+.calido{background:var(--amarillo-suave)}
+.oscuro{background:var(--tinta);color:var(--blanco)}
+.oscuro a{color:var(--blanco)}
+.mut{color:var(--gris-texto)}
+.oscuro .mut{color:#C9DEE0}
+.peq{font-size:.875rem}
+.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.entre{justify-content:space-between}
+.pila>*+*{margin-top:16px}
+.rej{display:grid;gap:16px}
+@media(min-width:700px){.r2{grid-template-columns:repeat(2,minmax(0,1fr))}.r3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.r4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rej>*{min-width:0}
+.duo,.reserva,.perfil,.dir,.lado,.mapa-z,.partida,.hero-g,.res,.buscador,.agenda,.porque{grid-template-columns:minmax(0,1fr)}
+.duo>*,.reserva>*,.perfil>*,.dir>*,.mapa-z>*,.partida>*,.hero-g>*,.res>*,.buscador>*,.porque>*{min-width:0}
+
+/* ========= Botones ========= */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 24px;border:2px solid var(--turquesa-oscuro);border-radius:var(--pill);background:var(--turquesa-oscuro);color:var(--blanco);font:700 1rem/1.2 var(--fuente);cursor:pointer;text-decoration:none;text-align:center;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{background:var(--tinta);border-color:var(--tinta);transform:translateY(-1px)}
+.btn.b2{background:transparent;color:var(--turquesa-oscuro)}
+.btn.b2:hover{background:var(--turquesa-suave);border-color:var(--turquesa-oscuro);color:var(--tinta)}
+.btn.am{background:var(--amarillo);border-color:var(--amarillo);color:var(--tinta)}
+.btn.am:hover{background:#FFC56B;border-color:#FFC56B}
+.oscuro .btn.b2{border-color:var(--blanco);color:var(--blanco)}
+.oscuro .btn.b2:hover{background:var(--blanco);color:var(--tinta)}
+.btn.sm{min-height:44px;padding:6px 16px;font-size:.9rem}
+.btn.full{width:100%}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+a.btn{color:var(--blanco)}a.btn.b2{color:var(--turquesa-oscuro)}a.btn.b2:hover{color:var(--tinta)}a.btn.am{color:var(--tinta)}
+.oscuro a.btn.b2{color:var(--blanco)}.oscuro a.btn.b2:hover{color:var(--tinta)}.oscuro a.btn.am{color:var(--tinta)}
+.ibtn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--linea);background:var(--blanco);color:var(--tinta);cursor:pointer}
+.ibtn:hover{background:var(--turquesa-suave)}
+.ibtn[aria-pressed=true]{background:var(--amarillo);border-color:var(--amarillo)}
+.ibtn[aria-pressed=true] .ic-fav{fill:currentColor}
+.ibtn[disabled]{opacity:.4;cursor:not-allowed}
+.enlace{background:none;border:0;padding:0;min-height:44px;font:700 1rem var(--fuente);color:var(--turquesa-oscuro);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* ========= Encabezado, menú y pie ========= */
+.aviso{background:var(--amarillo-suave);font-size:.8rem;text-align:center;padding:6px 16px;line-height:1.4}
+.aviso p{margin:0 auto}
+header.top{position:sticky;top:0;z-index:30;background:rgba(255,253,248,.96);border-bottom:1px solid var(--linea)}
+.barra{display:flex;align-items:center;gap:8px;min-height:72px}
+.marca{display:inline-flex;align-items:center;margin-right:auto;text-decoration:none;min-height:48px;color:var(--turquesa)}
+.marca .completo{display:none;width:188px;height:52px}
+.marca .compacto{width:44px;height:44px}
+.marca b{font-size:1.3rem;margin-left:8px;color:var(--turquesa-oscuro)}
+@media(min-width:560px){.marca .completo{display:block}.marca .compacto,.marca b{display:none}}
+nav.principal{display:none}
+.barra>.btn,.barra>.enlace-acceso{display:none}
+.enlace-acceso{min-height:44px;align-items:center;font-weight:700;text-decoration:none;padding-inline:8px;white-space:nowrap}
+@media(min-width:560px){.barra>.btn{display:inline-flex}}
+@media(min-width:1120px){
+  nav.principal{display:flex;gap:0;margin-right:4px}
+  .marca{padding-right:12px}
+  .barra>.btn{white-space:nowrap;padding-inline:14px}
+  nav.principal a{display:flex;align-items:center;min-height:44px;padding:0 8px;font-weight:700;font-size:.88rem;color:var(--tinta);text-decoration:none;border-radius:var(--pill);white-space:nowrap}
+  nav.principal a:hover{background:var(--turquesa-suave)}
+  nav.principal a[aria-current=page]{background:var(--turquesa-suave);box-shadow:inset 0 -2px 0 var(--turquesa-oscuro)}
+  .barra>.enlace-acceso{display:inline-flex}
+  .barra>#btnMenu{display:none}
+}
+dialog{border:0;padding:0;border-radius:var(--r-g);background:var(--fondo);color:var(--tinta);width:min(560px,calc(100vw - 32px));max-height:90vh;box-shadow:var(--sombra-alta)}
+dialog::backdrop{background:rgba(12,59,64,.6)}
+dialog.ancho{width:min(920px,calc(100vw - 16px))}
+.dlg-c{padding:24px}
+.dlg-cab{display:flex;justify-content:space-between;gap:16px;align-items:start}
+.dlg-cab h2{font-size:1.4rem;margin:8px 0 16px}
+dialog.cajon{margin:0 0 0 auto;height:100%;max-height:100%;width:min(340px,88vw);border-radius:24px 0 0 24px}
+.cajon a{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:700;color:var(--tinta);text-decoration:none;border-bottom:1px solid var(--linea)}
+.cajon a[aria-current=page]{color:var(--turquesa-oscuro)}
+.inferior{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:repeat(4,1fr);background:var(--blanco);border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom)}
+.inferior a,.inferior button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;background:none;border:0;font:700 .75rem var(--fuente);color:var(--gris-texto);text-decoration:none;cursor:pointer}
+.inferior [aria-current=page]{color:var(--turquesa-oscuro);background:var(--turquesa-suave)}
+@media(min-width:1120px){.inferior{display:none}}
+footer{padding-block:56px 32px}
+@media(max-width:1119px){footer{padding-bottom:104px}}
+footer .cols{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:32px}
+footer ul{list-style:none;padding:0;margin:0}
+footer li a,footer li button{display:inline-flex;align-items:center;min-height:44px}
+footer .logo-pie{width:230px;height:64px;color:var(--blanco);margin-bottom:16px}
+.emergencia{background:var(--amarillo);color:var(--tinta);border-radius:var(--r);padding:16px 24px;font-weight:800;display:flex;gap:16px;align-items:center;margin-bottom:24px}
+footer .enlace{color:var(--blanco);font-weight:400}
+
+/* ========= Formularios ========= */
+label,legend{display:block;font-weight:700;font-size:.9rem;margin-bottom:4px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 16px;border:1.5px solid var(--borde-campo);border-radius:14px;background:var(--blanco);color:var(--tinta);font:400 1rem var(--fuente)}
+textarea{min-height:112px;resize:vertical}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;min-height:0;padding:0;accent-color:var(--turquesa-oscuro);flex:none;margin:0}
+input[type=range]{padding:0;border:0;accent-color:var(--turquesa-oscuro)}
+input[type=file]{padding:10px}
+fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}
+.campo{margin-bottom:16px}
+.ck{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:400;font-size:1rem;margin:0;cursor:pointer}
+.error{display:block;color:var(--ocre);font-weight:700;font-size:.875rem;margin-top:4px}
+.error:empty{display:none}
+[aria-invalid=true]{border:3px solid var(--ocre)}
+.opciones{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.opcion{display:flex;gap:12px;align-items:center;min-height:56px;padding:12px 16px;border:1.5px solid var(--borde-campo);border-radius:var(--r);background:var(--blanco);cursor:pointer;font-size:1rem;margin:0}
+.opcion:has(input:checked){border-color:var(--turquesa-oscuro);background:var(--turquesa-suave);box-shadow:inset 0 0 0 1px var(--turquesa-oscuro)}
+
+/* ========= Piezas ========= */
+.tarj{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r-g);padding:24px;box-shadow:var(--sombra)}
+.tarj.plana{box-shadow:none}
+.tarj.oscuro{background:var(--tinta);border-color:var(--tinta)}.tarj.calido{background:var(--amarillo-suave)}.tarj.suave{background:var(--turquesa-suave)}
+.alza{transition:transform .2s,box-shadow .2s}
+.alza:hover{transform:translateY(-4px);box-shadow:var(--sombra-alta)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:var(--pill);background:var(--turquesa-suave);font-size:.84rem;font-weight:700;line-height:1.4;border:0;color:var(--tinta);font-family:var(--fuente)}
+button.chip{min-height:44px;cursor:pointer;padding-inline:16px}
+.insignia{display:inline-flex;align-items:center;gap:4px;padding:3px 10px 3px 8px;border-radius:var(--pill);background:var(--amarillo);font-size:.8rem;font-weight:800}
+.insignia .ic{width:15px;height:15px;stroke-width:2.4}
+.estado{display:inline-block;padding:3px 12px;border-radius:var(--pill);font-weight:800;font-size:.82rem;border:1.5px solid var(--tinta)}
+.estado.ok{background:var(--turquesa-suave)}.estado.fin{background:var(--amarillo)}.estado.no{background:var(--fondo);text-decoration:line-through}
+.foto{position:relative;overflow:hidden;background:var(--turquesa-suave) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%2316B5BF' stroke-width='5'%3E%3Ccircle cx='50' cy='18' r='11'/%3E%3Cellipse cx='36' cy='62' rx='24' ry='27'/%3E%3Cellipse cx='64' cy='62' rx='24' ry='27'/%3E%3C/svg%3E") center/80px no-repeat}
+.foto img,.foto>svg{width:100%;height:100%;object-fit:cover}
+.avatar{width:var(--t,88px);height:var(--t,88px);border-radius:50%;flex:none;border:3px solid var(--blanco);box-shadow:0 0 0 2px var(--turquesa)}
+.avatar img{width:100%;height:100%;border-radius:50%}
+.avatar .ini{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--turquesa-suave);font-weight:800;font-size:1.4rem}
+.ref{font-size:.75rem;color:var(--gris-texto);display:block;text-align:center;margin-top:6px;line-height:1.3}
+.valor{display:inline-flex;align-items:center;gap:4px;font-weight:800}
+.valor .ic{fill:var(--amarillo);stroke:var(--ocre);width:18px;height:18px}
+.precio{font-size:1.5rem;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.precio small{font-size:.8rem;font-weight:400;color:var(--gris-texto);letter-spacing:0;margin-left:4px}
+.curva{display:block;width:min(360px,80%);height:18px;color:var(--turquesa);margin:-4px 0 24px}
+.onda{display:block;width:100%;height:clamp(24px,5vw,64px);margin-bottom:-1px}
+.vacio{text-align:center;padding:48px 24px}
+.vacio>svg{margin:0 auto 16px}
+.vacio p{margin-inline:auto}
+
+/* ========= Inicio ========= */
+.hero h1{font-size:clamp(2rem,4.4vw,3.25rem)}
+.hero{position:relative;padding-block:32px 40px;isolation:isolate;overflow-x:clip}
+.hero-g{display:grid;gap:32px;align-items:center}
+.hero p.lead{font-size:1.15rem;color:var(--gris-texto);max-width:46ch}
+.hero-foto{position:relative;width:100%;max-width:520px;margin-inline:auto;aspect-ratio:1/1.08}
+/* La foto se ve a través del logo: cabeza y dos óvalos entrelazados */
+.ventana{position:absolute;inset:0;background:var(--turquesa);
+  -webkit-mask:var(--mascara) center/contain no-repeat;mask:var(--mascara) center/contain no-repeat;
+  --mascara:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 540'%3E%3Ccircle cx='250' cy='80' r='76'/%3E%3Cellipse cx='172' cy='350' rx='170' ry='186'/%3E%3Cellipse cx='328' cy='350' rx='170' ry='186'/%3E%3C/svg%3E")}
+.ventana img,.ventana>svg{width:100%;height:100%;object-fit:cover}
+.trazo{position:absolute;inset:0;width:100%;height:100%;color:var(--tinta);pointer-events:none}
+.flota{position:absolute;left:0;bottom:4%;background:var(--amarillo);border-radius:var(--r);padding:12px 16px;box-shadow:var(--sombra-alta);max-width:240px;font-size:.875rem;line-height:1.4;text-decoration:none;color:var(--tinta)}
+a.flota{color:var(--tinta)}
+.flota strong{display:block;font-size:1.05rem}
+.buscador{background:var(--blanco);border-radius:var(--r-g);box-shadow:var(--sombra-alta);padding:16px;border:1px solid var(--linea);display:grid;gap:12px}
+@media(min-width:760px){.buscador{grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:end;padding:20px}}
+@media(min-width:960px){.hero{padding-block:24px 56px}.hero-foto{max-width:440px}.hero-g{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.hero .buscador{margin-top:16px}}
+.hero::before{content:"";position:absolute;z-index:-1;right:-140px;top:-80px;width:520px;height:420px;border:56px solid var(--turquesa-suave);border-radius:50%}
+.cifras{display:flex;flex-wrap:wrap;gap:24px 64px;padding:32px 0;margin:0;list-style:none}
+.cifras strong{display:block;font-size:clamp(2.25rem,5vw,3.25rem);font-weight:900;line-height:1}
+.esp{list-style:none;padding:0;margin:0;display:grid;column-gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.esp a{display:flex;align-items:center;gap:16px;min-height:72px;border-bottom:1px solid var(--linea);text-decoration:none;color:var(--tinta);font-weight:800;font-size:1.1rem}
+.esp a span:first-child{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--turquesa-suave);transition:background .2s}
+.esp a:hover span:first-child{background:var(--amarillo)}
+.esp a em{margin-left:auto;font-style:normal;font-weight:400;font-size:.875rem;color:var(--gris-texto)}
+.carrusel{display:grid;grid-auto-flow:column;grid-auto-columns:min(82%,300px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 32px}
+.carrusel>*{scroll-snap-align:start}
+.dest{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.dest .btn{margin-top:auto}
+.pasos{list-style:none;padding:0;margin:0;counter-reset:p}
+.pasos li{counter-increment:p;position:relative;padding:0 0 32px 72px;min-height:56px}
+.pasos li::before{content:counter(p);position:absolute;left:0;top:0;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--amarillo);font-weight:900;font-size:1.2rem}
+.pasos li::after{content:"";position:absolute;left:23px;top:52px;bottom:4px;border-left:2px dashed var(--turquesa)}
+.pasos li:last-child::after{display:none}
+.duo{display:grid;gap:40px;align-items:center}
+@media(min-width:860px){.duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.lente{aspect-ratio:4/5;border-radius:48% 48% 24px 24px/36% 36% 24px 24px;max-height:560px;width:100%}
+.ovalo{aspect-ratio:1/1;border-radius:50%}
+.porque{display:grid;gap:40px 48px;list-style:none;padding:0;margin:0}
+@media(min-width:700px){.porque{grid-template-columns:1fr 1fr}}
+.porque li{border-top:3px solid var(--tinta);padding-top:16px}
+.porque li>.ic{width:36px;height:36px;margin-bottom:8px}
+details{border-bottom:1px solid var(--linea)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;font-weight:800;cursor:pointer;list-style:none;padding:8px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;font-weight:400;color:var(--turquesa-oscuro)}
+details[open] summary::after{content:"−"}
+details p{padding-bottom:8px}
+blockquote{margin:0 0 12px}
+
+/* ========= Mapa ========= */
+.mapa-z{display:grid;gap:16px}
+@media(min-width:860px){.mapa-z{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}}
+.mapa{position:relative;aspect-ratio:1/1;border-radius:var(--r-g);background:var(--turquesa-suave);overflow:hidden;border:1px solid var(--linea)}
+@media(min-width:560px){.mapa{aspect-ratio:4/3}}
+.mapa>svg{position:absolute;inset:0;width:100%;height:100%}
+.burbuja{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;cursor:pointer;font:800 .72rem/1.15 var(--fuente);color:var(--tinta);width:92px;text-align:center}
+.burbuja b{display:grid;place-items:center;width:var(--d,48px);height:var(--d,48px);border-radius:50%;background:var(--turquesa-oscuro);color:var(--blanco);border:3px solid var(--blanco);font-size:1.05rem;transition:transform .15s}
+.burbuja span{background:var(--fondo);border-radius:8px;padding:2px 6px}
+.burbuja:hover b{transform:scale(1.1)}
+.burbuja[aria-pressed=true] b{background:var(--amarillo);color:var(--tinta);border-color:var(--tinta)}
+.burbuja[disabled]{opacity:.45;cursor:default}
+.lista-mapa{max-height:420px;overflow:auto;list-style:none;padding:0;margin:0}
+.lista-mapa li{display:flex;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--linea)}
+.lista-mapa li>div:nth-child(2){flex:1;min-width:0;line-height:1.35}
+.gmap{width:100%;aspect-ratio:16/10;border:0;border-radius:var(--r);background:var(--turquesa-suave);display:block}
+
+/* ========= Cabeceras de página ========= */
+.cab-dir{padding-block:40px}
+.cab-dir .duo{align-items:center}
+.cab-dir h1{font-size:clamp(2rem,4.5vw,3rem)}
+.cab-dir input{min-height:60px;border-radius:var(--pill);padding-inline:24px;font-size:1.1rem}
+.racimo{display:none;gap:0;justify-content:flex-end}
+.racimo .foto{width:220px;height:220px;border-radius:50%;border:8px solid var(--fondo)}
+.racimo .foto+.foto{margin-left:-48px;margin-top:40px}
+@media(min-width:860px){.racimo{display:flex}.cab-dir .duo{grid-template-columns:1.2fr .8fr}}
+.cab-foto{position:relative;min-height:440px;display:flex;align-items:flex-end;color:var(--blanco);background:var(--tinta)}
+.cab-foto>.foto{position:absolute;inset:0;background:var(--tinta)}
+.cab-foto>.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,59,64,.95),rgba(12,59,64,.62) 60%,rgba(12,59,64,.4))}
+.cab-foto .cont{position:relative;padding-top:64px;padding-bottom:24px}
+.cab-foto .onda{position:absolute;bottom:0;left:0;color:var(--fondo)}
+.cab-foto .cont{padding-bottom:72px}
+.partida{display:grid}
+.partida>.foto{min-height:260px}
+.partida>div:last-child{padding:40px 16px}
+@media(min-width:900px){.partida{grid-template-columns:1fr 1fr;min-height:520px}.partida>div:last-child{padding:64px 56px;align-self:center}}
+.cab-mod{padding-block:48px}
+.cab-nos{text-align:center;padding-block:56px 0}
+.cab-nos p{margin-inline:auto;font-size:1.15rem}
+.collage{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:12px;align-items:center;margin-top:40px}
+.collage .foto:nth-child(odd){aspect-ratio:3/4;border-radius:var(--pill)}
+.collage .foto:nth-child(2){aspect-ratio:1;border-radius:50%}
+.pestanas{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--linea);margin-bottom:24px;padding:4px 4px 0}
+.pestanas>*{min-height:48px;padding:0 16px;border:0;background:none;font:800 .95rem var(--fuente);color:var(--gris-texto);cursor:pointer;white-space:nowrap;border-bottom:4px solid transparent;margin-bottom:-2px;display:flex;align-items:center;text-decoration:none}
+.pestanas>[aria-selected=true],.pestanas>[aria-current=page]{color:var(--tinta);border-color:var(--turquesa-oscuro)}
+.seg{display:inline-flex;background:var(--blanco);border:1.5px solid var(--borde-campo);border-radius:var(--pill);padding:3px}
+.seg button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:0;border-radius:var(--pill);background:none;font:800 .9rem var(--fuente);color:var(--tinta);cursor:pointer}
+.seg [aria-pressed=true]{background:var(--turquesa-oscuro);color:var(--blanco)}
+
+/* ========= Directorio ========= */
+.dir{display:grid;gap:24px;padding-block:32px 64px}
+.filtros{display:none}
+.filtros.abierto{display:block}
+@media(min-width:960px){.dir{grid-template-columns:272px minmax(0,1fr)}.filtros{display:block;align-self:start;position:sticky;top:88px;max-height:calc(100vh - 104px);overflow:auto}.btn-filtros{display:none!important}}
+.res{display:grid;gap:16px}
+.res.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.pro{display:flex;flex-direction:column;gap:16px;padding:20px}
+.pro-cab{display:flex;gap:16px;align-items:flex-start}
+.pro-cab h3{margin:4px 0;font-size:1.15rem}
+.pro-cab h3 a{color:var(--tinta);text-decoration:none}
+.pro-cab h3 a:hover{text-decoration:underline}
+.pro .prox{background:var(--amarillo-suave);border-radius:14px;padding:8px 12px;font-size:.9rem;display:flex;gap:8px;align-items:center}
+.pro .acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.pro .acc .btn{flex:1;padding-inline:12px}
+@media(min-width:760px){
+  .res.list .pro{display:grid;grid-template-columns:minmax(0,1fr) 220px;column-gap:24px;grid-template-rows:auto 1fr}
+  .res.list .pro>.pro-cab{grid-row:1}
+  .res.list .pro>.pro-datos{grid-column:1}
+  .res.list .pro>.pro-lado{grid-column:2;grid-row:1/span 2;border-left:1px solid var(--linea);padding-left:24px;display:flex;flex-direction:column;gap:12px}
+  .res.list .pro>.pro-lado .acc{flex-direction:column}
+  .res.list .pro>.pro-lado .acc .btn{flex:none}
+}
+.pro-lado{display:flex;flex-direction:column;gap:12px;margin-top:auto}
+.pag{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:32px}
+.pag button[aria-current=page]{background:var(--turquesa-oscuro);color:var(--blanco);border-color:var(--turquesa-oscuro)}
+.bandeja{position:fixed;left:8px;right:8px;bottom:68px;z-index:24;margin:auto;max-width:640px;background:var(--tinta);color:var(--blanco);border-radius:var(--r-g);padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:var(--sombra-alta)}
+@media(min-width:1120px){.bandeja{bottom:16px}}
+.tabla{overflow-x:auto;max-width:100%;position:relative}
+table{border-collapse:collapse;width:100%}
+th,td{padding:10px 8px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top;font-size:.92rem}
+
+/* ========= Perfil ========= */
+.perfil-cab{padding-block:24px 40px;position:relative;overflow:hidden;isolation:isolate}
+.perfil-cab::after{content:"";position:absolute;z-index:-1;right:-90px;bottom:-130px;width:420px;height:320px;border:44px solid var(--turquesa);opacity:.25;border-radius:50%}
+.perfil-id{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.perfil-id h1{font-size:clamp(1.75rem,4vw,2.75rem);margin:8px 0}
+.perfil{display:grid;gap:32px;padding-block:32px 64px}
+@media(min-width:960px){.perfil{grid-template-columns:minmax(0,1fr) 380px}.perfil>aside{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 104px);overflow:auto}}
+.barra-v{display:flex;align-items:center;gap:8px;font-size:.875rem}
+.barra-v i{flex:1;height:10px;background:var(--linea);border-radius:8px;overflow:hidden}
+.barra-v i b{display:block;height:100%;background:var(--turquesa-oscuro)}
+.resena{border-bottom:1px solid var(--linea);padding:16px 0}
+.autor{display:flex;align-items:center;gap:12px;line-height:1.3}
+.autor strong{display:block}
+.autor span{font-size:.82rem;color:var(--gris-texto)}
+.av-u{width:48px;height:48px;border-radius:50%;flex:none;overflow:hidden;background:var(--turquesa-suave)}
+.av-u img,.av-u .ini{width:100%;height:100%;object-fit:cover;display:grid;place-items:center;font-weight:800}
+.cal-cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.cal>span.dn{font-weight:800;font-size:.78rem;color:var(--gris-texto)}
+.dia,.hora{min-height:44px;border:1.5px solid transparent;border-radius:12px;background:none;color:var(--tinta);font:800 .95rem var(--fuente);cursor:pointer;padding:0}
+.dia.libre{background:var(--turquesa-suave);border-color:var(--turquesa-oscuro)}
+.dia:disabled{color:#5F777B;font-weight:400;cursor:default}
+.dia[aria-pressed=true],.hora[aria-pressed=true]{background:var(--turquesa-oscuro);color:var(--blanco);border-color:var(--turquesa-oscuro)}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:8px 0 16px}
+.hora{border-color:var(--borde-campo);background:var(--blanco)}
+
+/* ========= Reserva ========= */
+.prog{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;list-style:none;padding:0;margin:0 0 32px}
+.prog li{border-top:6px solid var(--linea);padding-top:8px;font-size:.78rem;font-weight:700;color:var(--gris-texto);border-radius:4px}
+.prog li.hecho{border-color:var(--turquesa)}
+.prog li[aria-current=step]{border-color:var(--turquesa-oscuro);color:var(--tinta)}
+@media(max-width:559px){.prog li span{display:none}}
+.reserva{display:grid;gap:24px;align-items:start}
+@media(min-width:900px){.reserva{grid-template-columns:minmax(0,1fr) 340px}.reserva>aside{position:sticky;top:88px}}
+.resumen dl{margin:0}
+.resumen dt{font-size:.8rem;color:var(--gris-texto);margin-top:12px}
+.resumen dd{margin:0;font-weight:800}
+.desglose td:last-child,.desglose th:last-child{text-align:right;white-space:nowrap}
+.qr{width:168px;margin:0 auto 8px;background:var(--blanco);padding:12px;border:1px solid var(--linea);border-radius:var(--r)}
+.codigo{font-size:clamp(1.5rem,6vw,2.25rem);font-weight:900;background:var(--amarillo);display:inline-block;padding:4px 20px;border-radius:var(--pill);letter-spacing:.02em}
+.boleto{border-left:12px solid var(--turquesa)}
+.url{overflow-wrap:anywhere}
+
+/* ========= Paneles, métricas, gráficos ========= */
+.kpi{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r);padding:16px}
+.kpi strong{display:block;font-size:1.9rem;font-weight:900;line-height:1.15}
+.graf{width:100%;height:auto;font:700 13px var(--fuente);fill:var(--tinta)}
+.hb{display:grid;grid-template-columns:minmax(0,11rem) 1fr 3rem;gap:8px;align-items:center;font-size:.875rem;margin-bottom:8px}
+.hb i{height:14px;border-radius:8px;background:var(--turquesa-oscuro);display:block;min-width:2px}
+.agenda{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.agenda>div{border:1px solid var(--linea);border-radius:var(--r);padding:12px;background:var(--blanco)}
+.agenda span{display:block;font-size:.84rem;padding:2px 8px;border-radius:8px;margin-top:4px;background:var(--turquesa-suave)}
+.agenda span.oc{background:none;border:1px dashed var(--borde-campo)}
+.agenda span.rs{background:var(--amarillo);font-weight:800}
+.lado{display:grid;gap:32px}
+@media(min-width:900px){.lado{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.precio-plan{font-size:3rem;font-weight:900;line-height:1}
+.equipo{list-style:none;padding:0;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));text-align:center;font-weight:800}
+.mono{width:96px;height:80px;border-radius:50%;background:var(--turquesa-suave);display:grid;place-items:center;margin:0 auto 12px;font-size:1.4rem;border:3px solid var(--turquesa)}
+.legal{max-width:760px}
+
+/* ========= Movimiento ========= */
+.cargando{display:grid;place-items:center;min-height:40vh;color:var(--turquesa)}
+.cargando ellipse{stroke-dasharray:60 20;animation:giro 1s linear infinite}
+@keyframes giro{to{stroke-dashoffset:-160}}
+.vista{animation:entra .3s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
+.rv.ve{opacity:1;transform:none}
+.toasts{position:fixed;left:16px;right:16px;bottom:76px;z-index:60;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+@media(min-width:1120px){.toasts{bottom:24px}}
+.toast{background:var(--tinta);color:var(--blanco);border:2px solid var(--amarillo);border-radius:var(--r);padding:12px 20px;font-weight:700;animation:entra .25s;max-width:460px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+@media print{
+  body *{visibility:hidden}
+  #comprobante,#comprobante *{visibility:visible}
+  #comprobante{position:absolute;left:0;top:0;width:100%;box-shadow:none}
+  .no-print{display:none!important}
+}
+
+</style>
+</head>
+<body>
+<!-- ===== LOGO (cambia aquí el dibujo; #logo = completo, #marca = compacto) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="marca" fill="none" stroke="currentColor" stroke-width="28">
+      <circle cx="226" cy="90" r="73"/><ellipse cx="145.5" cy="353" rx="124" ry="143"/><ellipse cx="306" cy="353" rx="124" ry="143"/>
+    </g>
+    <g id="logo">
+      <use href="#marca"/>
+      <text x="568" y="286" textLength="1288" lengthAdjust="spacingAndGlyphs" fill="currentColor" style="font:800 252px Nunito,Candara,system-ui,sans-serif">Psiconecta</text>
+      <path d="M585 328Q1140 428 1845 327" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round"/>
+      <text x="582" y="482" textLength="1146" lengthAdjust="spacingAndGlyphs" style="font:700 96px Nunito,Candara,system-ui,sans-serif;fill:var(--eslogan,currentColor)">Conecta con tu bienestar.</text>
+    </g>
+  </defs>
+</svg>
+<button class="btn salto" id="saltar">Saltar al contenido</button>
+<header class="top"><div class="cont barra">
+  <a class="marca" href="#inicio" aria-label="Psiconecta, ir al inicio" style="--eslogan:#0A737A">
+    <svg class="completo" viewBox="0 0 1870 515" aria-hidden="true"><use href="#logo"/></svg>
+    <svg class="compacto" viewBox="0 0 450 515" aria-hidden="true"><use href="#marca"/></svg><b>Psiconecta</b>
+  </a>
+  <nav class="principal" aria-label="Principal">
+    <a data-menu href="#inicio">Inicio</a><a data-menu href="#psicologos">Psicólogos</a><a data-menu href="#como-funciona">Cómo funciona</a><a data-menu href="#para-psicologos">Para psicólogos</a><a data-menu href="#mis-citas">Mis citas</a><a data-menu href="#nosotros">Nosotros</a>
+  </nav>
+  <a class="enlace-acceso" href="#acceso" data-sesion>Iniciar sesión</a>
+  <a class="btn sm" href="#psicologos">Reservar cita</a>
+  <button class="ibtn" id="btnMenu" data-a="menu" aria-label="Abrir menú" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+</div></header>
+<dialog class="cajon" id="cajon" aria-label="Menú">
+  <div class="dlg-c"><div class="fila entre"><strong>Menú</strong><button class="ibtn" data-a="cerrar" aria-label="Cerrar menú"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <nav aria-label="Menú móvil"><a data-menu href="#inicio">Inicio</a><a data-menu href="#psicologos">Psicólogos</a><a data-menu href="#como-funciona">Cómo funciona</a><a data-menu href="#para-psicologos">Para psicólogos</a><a data-menu href="#panel">Panel profesional</a><a data-menu href="#mis-citas">Mis citas</a><a data-menu href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a><a href="#acceso" data-sesion>Iniciar sesión</a></nav>
+  <a class="btn full" href="#psicologos" style="margin-top:16px">Reservar cita</a></div>
+</dialog>
+<main id="main" tabindex="-1"><noscript><p class="cont sec">Activa JavaScript para usar Psiconecta.</p></noscript></main>
+<footer class="oscuro"><div class="cont">
+  <div class="cols">
+    <div><svg class="logo-pie" viewBox="0 0 1870 515" role="img" aria-label="Psiconecta. Conecta con tu bienestar."><use href="#logo"/></svg>
+      <p class="mut peq">Psiconecta solo conecta pacientes con psicólogos independientes. No presta terapia ni reemplaza la atención de emergencia.</p></div>
+    <div><h4>Plataforma</h4><ul><li><a href="#psicologos">Psicólogos</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#para-psicologos">Para psicólogos</a></li><li><a href="#panel">Panel profesional</a></li></ul></div>
+    <div><h4>Psiconecta</h4><ul><li><a href="#nosotros">Nosotros</a></li><li><a href="#contacto">Contacto</a></li><li><a href="#mis-citas">Mis citas</a></li><li><a href="#acceso" data-sesion>Iniciar sesión</a></li><li><button class="enlace" data-a="restablecer">Restablecer datos</button></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="#legal/terminos">Términos</a></li><li><a href="#legal/privacidad">Privacidad</a></li><li><a href="#legal/cancelaciones">Cancelaciones</a></li><li><a href="#legal/reclamaciones">Libro de Reclamaciones</a></li></ul></div>
+  </div>
+  <div class="emergencia"><svg class="ic" style="width:32px;height:32px" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2z"/></svg><span>Si estás en una emergencia o hay riesgo para tu vida, llama a la Línea 113, opción 5 (MINSA).</span></div>
+  <p class="peq mut">Versión de presentación: los perfiles, reseñas, pagos y envíos son de ejemplo.</p>
+</div></footer>
+<nav class="inferior" aria-label="Accesos rápidos">
+  <a data-menu href="#inicio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Inicio</a>
+  <a data-menu href="#psicologos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21"/></svg>Psicólogos</a>
+  <a data-menu href="#mis-citas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Mis citas</a>
+  <button data-a="menu" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Menú</button>
+</nav>
+<dialog id="dlg" aria-labelledby="dlg-t"></dialog>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/* =====================================================================
+   1. CONFIGURACIÓN (cambia aquí comisión, planes y enlaces)
+   ===================================================================== */
+const COMISION = 0.15;           // comisión de Psiconecta por cita pagada
+const PLAN_PSI = 50;             // suscripción mensual del psicólogo (S/)
+const PLAN_CENTRO = 100;         // alianza mensual para centros (S/)
+/* REEMPLAZAR: enlace real de consulta de colegiatura del Colegio de Psicólogos del Perú */
+const URL_CPSP = "";
+
+/* =====================================================================
+   2. IMÁGENES (solo los ID indicados de Pexels y randomuser.me)
+   ===================================================================== */
+const pexels = id => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1260`;
+const IMG = {hero:5699473, como:5699471, psic:4101143, nos1:4101132, nos2:4098374, nos3:4098371, dir1:7176305, dir2:7176302};
+
+/* =====================================================================
+   3. CATÁLOGOS
+   ===================================================================== */
+const ESP = ["Ansiedad","Estrés","Preocupación","Autoestima","Depresión","Relaciones de pareja","Terapia familiar","Orientación vocacional","Duelo"];
+const ESP_ICO = ["onda","reloj","nube","estrella","sol","par","casa","brujula","hoja"];
+/* [nombre, latitud, longitud] — los 6 primeros son distritos de Tacna */
+const LUG = [
+ ["Tacna Cercado",-18.0141,-70.2523],["Gregorio Albarracín",-18.0445,-70.2505],["Pocollay",-17.9962,-70.2208],
+ ["Alto de la Alianza",-17.9958,-70.2482],["Ciudad Nueva",-17.9824,-70.2385],["Calana",-17.9421,-70.1845],
+ ["Lima",-12.1100,-77.0300],["Arequipa",-16.3980,-71.5360],["Moquegua",-17.1950,-70.9350],
+ ["Arica (Chile)",-18.4780,-70.3120],["Iquique (Chile)",-20.2300,-70.1390],["Santiago (Chile)",-33.4300,-70.6100]
+];
+const ENF = ["Cognitivo-conductual","Humanista","Sistémico","Aceptación y compromiso","Psicodinámico","Gestalt","Integrativo","Breve centrado en soluciones"];
+const UNI = ["Universidad Privada de Tacna","Universidad Nacional Jorge Basadre Grohmann","Universidad Católica de Santa María","Pontificia Universidad Católica del Perú","Universidad Nacional de San Agustín","Universidad Nacional Mayor de San Marcos","Universidad de Tarapacá","Universidad de Chile"];
+const POSG = ["Diplomado en terapia cognitivo-conductual","Especialización en psicoterapia humanista","Maestría en terapia familiar sistémica","Diplomado en terapia de aceptación y compromiso","Formación en psicoterapia psicodinámica","Formación en terapia Gestalt","Diplomado en psicoterapia integrativa","Diplomado en terapia breve"];
+const IDI = {e:"Español",i:"Inglés",a:"Aimara",q:"Quechua",p:"Portugués"};
+
+/* =====================================================================
+   4. LOS 100 PERFILES
+   [nombre, género, lugar, especialidades, años, modalidad p|pv|v,
+    tarifa base, enfoque, universidad, idiomas, referencia, descripción]
+   ===================================================================== */
+const RAW = [
+["Lucía Mamani Quispe","F",0,"01",6,"pv",80,0,0,"ea","A pocas cuadras del Paseo Cívico","Acompaño a universitarios y jóvenes que sienten que la cabeza no se apaga. Trabajamos con registros breves y ejercicios que caben en tu semana."],
+["Diego Condori Apaza","M",2,"17",3,"pv",70,7,1,"e","Zona de la plaza de Pocollay","Si estás por elegir carrera o dudas de la que ya elegiste, ordenamos intereses, habilidades y presiones familiares antes de decidir."],
+["Karen Flores Ticona","F",3,"35",9,"p",60,1,0,"e","Cerca de la avenida Jorge Basadre","Mi consulta es un lugar para hablar sin prisa sobre cómo te ves y cómo te vinculas. Vamos a tu ritmo, con acuerdos claros."],
+["Rodrigo Vargas Cáceres","M",0,"024",12,"pv",130,0,2,"ei","Alrededores del Parque de la Locomotora","Desde hace más de una década atiendo cuadros de ansiedad y ánimo bajo. Explico cada técnica y revisamos avances cada cuatro sesiones."],
+["Andrea Choque Mamani","F",4,"28",4,"pv",60,6,0,"ea","Sector central de Ciudad Nueva","Ofrezco acompañamiento en pérdidas y en épocas de incertidumbre, combinando conversación y tareas sencillas entre encuentros."],
+["Julio Cutipa Ramos","M",1,"63",2,"pv",65,2,1,"e","Cerca del óvalo Cusco","Miro los problemas dentro de la familia y no aislados en una persona. Cuando ayuda, invito a otros miembros a una sesión."],
+["Milagros Salas Pari","F",5,"40",7,"pv",75,3,2,"e","Zona de la plaza de Calana","Trabajo con el ánimo decaído y la autocrítica. Buscamos acciones pequeñas y valiosas para ti, incluso en semanas difíciles."],
+["Fabiola Huanca Zea","F",2,"681",15,"p",110,2,3,"ei","A la altura de la avenida Celestino Vargas","Atiendo familias y personas en duelo. Me interesa que cada integrante pueda decir lo que le pasa sin que la conversación termine en pelea."],
+["Marco Antonio Ticona Llanos","M",0,"10",8,"pv",90,7,1,"e","Cerca de la calle San Martín","Ayudo a quienes trabajan y estudian a la vez. Partimos de tu horario real para detectar qué te sobrecarga y qué sí puedes cambiar."],
+["Gabriela Nina Espinoza","F",1,"02",5,"pv",70,0,0,"ea","Cerca del parque Perú","Uso un enfoque práctico para la preocupación constante: entender qué la alimenta, ponerla a prueba y recuperar el descanso."],
+["Sofía Liendo Berríos","F",0,"35",11,"pv",100,5,2,"ei","Zona del Mercado Central","En sesión prestamos atención a lo que sientes ahora, no solo a lo que cuentas. Útil si repites el mismo tipo de relación."],
+["Carlos Eduardo Zegarra Vildoso","M",0,"418",18,"p",140,4,5,"e","Próximo a la plaza Zela","Mi trabajo es de exploración profunda y sin apuro. Recomiendo frecuencia semanal y evaluamos juntos cuándo cerrar el proceso."],
+["Rosa Elena Calizaya Pino","F",1,"60",13,"p",85,2,1,"ea","Sector La Agronómica","Oriento a madres, padres e hijos adultos jóvenes que ya no logran conversar. Fijamos reglas de diálogo y las practicamos."],
+["Jhonatan Quispe Arocutipa","M",1,"17",1,"pv",60,7,0,"eq","Cerca de la avenida Municipal","Estoy iniciando mi práctica, con supervisión mensual. Me enfoco en estrés por exámenes, prácticas y primer empleo."],
+["Daniela Rondón Cohaila","F",0,"03",4,"pv",75,3,0,"ei","A media cuadra de la avenida Bolognesi","Si la comparación con otros te frena, trabajamos tu relación con esos pensamientos en lugar de pelearte con cada uno."],
+["Paola Yufra Maquera","F",3,"52",6,"pv",70,6,1,"ea","Zona del parque principal del distrito","Combino herramientas de varios enfoques según el momento. Atiendo dudas de pareja, celos y decisiones que dan vueltas."],
+["Renzo Gambetta Ayca","M",2,"01",10,"pv",95,0,2,"ei","Cerca de la Casona de Pocollay","Con agenda estructurada y metas medibles, tratamos la tensión física, las crisis de nervios y el insomnio asociado."],
+["Mariela Ccosi Chambilla","F",4,"46",8,"p",65,1,4,"ea","Cerca del complejo deportivo de Ciudad Nueva","Atiendo en castellano y aimara. Valoro tu historia y tu contexto familiar antes de proponer cualquier cambio."],
+["Álvaro Telleda Barrios","M",0,"25",7,"pv",90,7,3,"ei","Frente a la zona bancaria del centro","Terapia breve: definimos qué quieres que sea distinto y construimos desde lo que ya te funciona, en pocas sesiones."],
+["Ximena Lanchipa Valdivia","F",2,"83",16,"pv",120,4,3,"ep","Camino a la campiña de Pocollay","Acompaño duelos recientes o postergados, también por rupturas y mudanzas. No hay plazos correctos para atravesarlos."],
+["Kevin Laura Anahua","M",3,"07",3,"pv",60,0,1,"ea","A la altura de la avenida Internacional","Me especializo en nervios ante exposiciones y evaluaciones. Ensayamos situaciones concretas de forma gradual."],
+["Brenda Atencio Mayta","F",5,"15",5,"pv",65,3,0,"e","Sobre la carretera a Calana","Consultorio tranquilo, lejos del tráfico. Trabajo estrés sostenido y desacuerdos de pareja sobre convivencia y dinero."],
+["Verónica Chipana Ramos","F",1,"348",9,"pv",80,5,4,"eq","Sector Viñani","Uso ejercicios vivenciales para que reconozcas necesidades que sueles callar y aprendas a pedirlas sin culpa."],
+["Hugo Sánchez Maldonado","M",0,"60",20,"p",150,2,5,"ei","Cerca de la avenida Patricio Meléndez","Veinte años de práctica con familias y parejas. Las primeras dos sesiones son de evaluación antes de acordar objetivos."],
+["Claudia Vizcarra Arias","F",0,"24",10,"pv",110,3,2,"ei","Zona de la urbanización Santa María","Para quienes sienten que rumian todo el día o perdieron el interés en lo que disfrutaban. Plan escrito desde el inicio."],
+["Yessenia Apaza Copa","F",3,"71",4,"pv",60,7,1,"ea","Cerca de la comisaría del distrito","Hago orientación vocacional para quienes egresan del colegio o piensan cambiar de instituto, con cuestionarios y entrevistas."],
+["Sergio Huacasi Tintaya","M",4,"01",6,"pv",65,7,4,"eq","Alrededores del mercado de Ciudad Nueva","Sesiones directas y concretas para turnos laborales pesados: pausas, sueño y límites con el trabajo."],
+["Patricia Escobar Lévano","F",2,"56",14,"pv",105,2,5,"e","Urbanización Los Álamos","Atiendo parejas que quieren decidir con calma si continuar, y familias que atraviesan una separación."],
+["Luis Alberto Mendoza Cuadros","M",5,"48",11,"p",80,1,2,"e","Parte alta de Calana","Escucho sin juzgar a personas que se sienten solas o sin rumbo después de una pérdida. El primer paso es conversarlo."],
+["Fiorella Barreda Osorio","F",0,"30",2,"pv",65,6,0,"ei","Cerca del centro comercial de la avenida Cusco","Psicóloga joven, atiendo a jóvenes. Hablamos de redes sociales, autoimagen y del miedo a quedarse atrás."],
+["Martín Paredes Lazo","M",8,"12",8,"v",100,0,4,"e","Moquegua","Atiendo por videollamada a quienes viven lejos de su familia. Revisamos la carga del día y la anticipación de problemas."],
+["Camila Rojas Medina","F",6,"03",5,"v",90,3,3,"ei","Lima","Sesiones en línea, con materiales compartidos en pantalla, para ansiedad social y exigencia excesiva contigo."],
+["Gonzalo Prado Bellido","M",6,"45",12,"v",125,4,5,"ei","Lima","Trabajo el ánimo y los patrones que se repiten en la pareja. Cuido mucho el encuadre virtual: horario fijo y privacidad."],
+["Alejandra Seminario Ortiz","F",6,"82",17,"v",145,6,3,"eip","Lima","Acompaño duelos complejos y preocupación persistente, también a personas que migraron y atienden desde fuera del país."],
+["Melissa Zúñiga Carpio","F",7,"16",7,"v",85,7,4,"e","Arequipa","Enfoque breve para el cansancio académico y los roces en casa. Cada encuentro cierra con un acuerdo concreto."],
+["Bruno Chávez Del Carpio","M",7,"70",9,"v",95,1,2,"ei","Arequipa","Converso con quienes dudan de su vocación a mitad de la carrera o sienten que estudian para cumplir con otros."],
+["Nataly Coayla Flores","F",8,"24",3,"v",70,0,1,"e","Moquegua","Si te cuesta levantarte o todo te preocupa a la vez, empezamos por rutinas realistas y seguimiento cercano."],
+["Valentina Soto Araya","F",9,"43",10,"v",130,3,6,"ei","Arica","Trabajo por videollamada la autoestima tras rupturas o fracasos académicos, con foco en lo que valoras."],
+["Cristóbal Muñoz Riquelme","M",9,"15",6,"v",105,0,6,"e","Arica","Atención en línea para estrés laboral y conflictos de pareja, con horarios de tarde y noche."],
+["Javiera Contreras Fuentes","F",10,"08",8,"v",115,6,6,"ei","Iquique","Integro técnicas de regulación y espacio para el recuerdo cuando la ansiedad aparece después de una pérdida."],
+["Ignacio Fuentes Pino","M",11,"06",14,"v",140,2,7,"ei","Santiago","Terapia sistémica a distancia para familias repartidas entre ciudades. Coordinamos sesiones conjuntas o individuales."],
+["Antonia Vergara Salinas","F",11,"47",19,"v",150,4,7,"eip","Santiago","Orientación y psicoterapia para adultos jóvenes en transición: egreso, primer empleo y ánimo bajo asociado."],
+["Estefany Rivera Gómez","F",0,"21",6,"pv",70,7,0,"e","Cerca de la avenida Dos de Mayo","Útil si vas con los plazos encima. Priorizamos, probamos cambios de una semana y medimos qué alivia la presión."],
+["Óscar Pilco Vargas","M",1,"48",13,"pv",90,1,1,"ea","Sector Villa Panamericana","Atiendo a hombres y mujeres que rara vez hablan de lo que sienten. Sin fórmulas: primero entendemos qué pasa."],
+["Diana Ramírez Cutipa","F",3,"02",15,"pv",95,0,2,"e","Cerca del óvalo de Alto de la Alianza","Tengo experiencia en ataques de pánico y evitación. Explico qué ocurre en el cuerpo y entrenamos respuestas."],
+["Fernando Ale Quenta","M",0,"53",5,"pv",85,5,3,"e","Zona de la estación del ferrocarril","Desde la Gestalt exploramos cómo te presentas ante los demás y qué dejas fuera al hacerlo."],
+["Jimena Portocarrero Lira","F",1,"78",3,"pv",65,7,0,"ei","Cerca de la avenida La Cultura","Combino orientación vocacional con apoyo en duelo para jóvenes cuyos planes cambiaron de golpe."],
+["César Aduviri Choquecota","M",2,"10",9,"pv",90,3,1,"ea","Sector Capanique","Para agotamiento y tensión en equipos de trabajo. Practicamos atención plena y conversaciones difíciles."],
+["Lizbeth Vilca Condori","F",4,"36",2,"pv",60,6,0,"eq","Asentamiento cercano a la avenida principal","Trabajo autoestima y vida familiar en quienes cuidan a hermanos o padres y se han dejado para el final."],
+["Silvana Ortega Salas","F",1,"76",4,"pv",70,7,2,"e","Cerca de la avenida Los Damascos","Ayudo a conversar en casa sobre carrera y expectativas, con el joven en el centro de la decisión."],
+["Mariana Ticona Velarde","F",0,"04",7,"pv",85,0,0,"e","Cerca de la Catedral de Tacna","Atiendo ánimo bajo y ansiedad en jóvenes profesionales. Empezamos ordenando el sueño, las comidas y las actividades de la semana."],
+["Renato Cáceres Liendo","M",0,"16",5,"pv",75,7,1,"e","A dos cuadras de la avenida San Martín","Propongo pocas sesiones con una meta definida, sobre todo cuando la presión en casa y en el trabajo se juntan."],
+["Pilar Arocutipa Mamani","F",0,"27",12,"p",95,3,0,"ea","Frente a una zona de librerías del centro","Para quienes anticipan lo peor ante cada decisión. Practicamos cómo convivir con la duda sin quedarse inmóvil."],
+["Joaquín Berrios Alarcón","M",0,"35",9,"pv",105,1,2,"ei","Cerca del Teatro Municipal","Converso sobre la confianza en uno mismo y su efecto en la pareja. El ritmo lo marca lo que cada persona puede contar."],
+["Natalia Ordóñez Pinto","F",0,"10",2,"pv",60,0,0,"ei","Próximo a la avenida Bolognesi","Trabajo con estudiantes que se bloquean en exámenes. Usamos respiración, planificación y ensayos cortos."],
+["Gisela Maquera Ponce","F",0,"84",18,"p",130,4,2,"e","Zona del pasaje Vigil","Acompaño pérdidas familiares y el ánimo que se apaga después. Dedicamos tiempo a la historia antes de sacar conclusiones."],
+["Héctor Gonzales Ramos","M",0,"65",16,"pv",135,2,5,"e","Cerca de la urbanización Bacigalupo","Me ocupo de crisis de convivencia. Cada integrante tiene un turno para hablar y los acuerdos quedan por escrito."],
+["Antonella Vargas Chura","F",0,"23",4,"pv",70,6,1,"eq","A la vuelta de la calle Zela","Combino conversación y ejercicios de escritura para quienes se exigen demasiado y lo notan en el cuerpo."],
+["Mauricio Telles Ibáñez","M",0,"72",6,"pv",80,7,3,"ei","Cerca de la avenida Basadre y Forero","Oriento a quienes postulan a la universidad o quieren cambiar de carrera sin decidir por impulso."],
+["Carmen Rosa Choque Laura","F",0,"68",20,"p",140,2,4,"ea","Zona del Hospital antiguo","Dos décadas de trabajo con familias. Atiendo duelos compartidos, donde cada quien lo vive de forma distinta."],
+["Ariana Delgado Meza","F",0,"31",3,"pv",65,1,0,"e","Cerca del Parque de la Familia","Ofrezco un espacio para quienes dudan de lo que valen o sienten que siempre deben agradar a otros."],
+["Ricardo Ayala Pari","M",0,"04",10,"pv",100,0,4,"e","Sobre la calle Arias Aragüez","Aplico técnicas con evidencia para pánico y desánimo. Acordamos tareas pequeñas y medimos su efecto."],
+["Lourdes Catacora Nina","F",1,"52",8,"pv",75,6,0,"ea","Asociación cercana a la avenida La Cultura","Atiendo parejas jóvenes que discuten siempre por lo mismo. Buscamos entender el patrón antes de cambiarlo."],
+["Edson Huanca Flores","M",1,"10",4,"pv",65,0,1,"e","Zona del complejo deportivo del distrito","Acompaño a quienes trabajan por turnos y llegan sin energía. Revisamos descanso, horarios y límites."],
+["Rosmery Cutipa Aro","F",1,"03",6,"p",70,1,0,"ea","Cerca del mercado Santa Rosa","Trabajo autoestima y temor a hablar en grupo. Avanzamos con situaciones reales, de menor a mayor dificultad."],
+["Flor de María Condori Vela","F",1,"68",14,"pv",90,2,2,"eq","Sector La Florida","Recibo a familias que perdieron a alguien y ya no saben cómo nombrarlo en casa."],
+["Gustavo Mayta Cruz","M",1,"74",11,"pv",85,7,1,"e","Cerca de la avenida Municipal con Von Humboldt","Orientación vocacional y apoyo cuando abandonar o repetir un ciclo afecta el ánimo."],
+["Karina Poma Quispe","F",1,"24",5,"pv",70,0,0,"e","Frente a una zona escolar del distrito","Para pensamientos que no paran antes de dormir. Registramos cuándo aparecen y qué los mantiene."],
+["Shirley Apaza Limache","F",1,"15",3,"p",60,3,1,"ea","Zona de la plaza del distrito","Ayudo a separar lo urgente de lo importante cuando los estudios, la casa y la pareja piden tiempo a la vez."],
+["Wilfredo Ramos Ticahuanca","M",1,"46",17,"pv",110,4,4,"eq","Parte alta, cerca de la avenida principal","Trabajo el ánimo bajo de larga duración y las relaciones que dejan la sensación de repetir la misma historia."],
+["Andrea Belén Zapata Cano","F",2,"02",7,"pv",90,3,3,"ei","Urbanización cercana a la avenida Los Ángeles","Atiendo preocupación constante por el futuro profesional. Definimos valores y pasos que puedas cumplir."],
+["Fabricio Lozada Vizcarra","M",2,"37",8,"pv",95,7,2,"ei","Camino hacia Peschay","Apoyo decisiones de estudio o trabajo cuando pesan las expectativas de la familia."],
+["Romina Valdez Salcedo","F",2,"56",10,"pv",115,2,3,"e","Cerca del parque principal de Pocollay","Terapia de pareja con sesiones conjuntas y una individual para cada uno al inicio."],
+["Nicolás Franco Berríos","M",2,"13",5,"p",80,6,0,"e","Zona de restaurantes campestres","Integro herramientas cognitivas y corporales para la tensión que acompaña a la autoexigencia."],
+["Tatiana Cornejo Lira","F",2,"84",13,"pv",120,5,5,"eip","Sobre la avenida Celestino Vargas","Trabajo con lo que queda pendiente tras una pérdida, a través de ejercicios vivenciales y conversación."],
+["Julissa Ale Mendoza","F",2,"40",4,"pv",85,0,0,"e","Próximo a la Casa de la Cultura de Pocollay","Acompaño a personas que se aíslan cuando están mal. Retomamos vínculos y actividades paso a paso."],
+["Yanira Chambi Copari","F",3,"16",6,"pv",65,7,1,"ea","Cerca del complejo municipal","Sesiones enfocadas para madres y padres jóvenes que sienten que no les alcanza el día."],
+["Christian Flores Anco","M",3,"25",9,"p",75,0,0,"e","Sobre la avenida Pinto","Atiendo nervios antes de hablar, decidir o reclamar algo. Ensayamos cada situación en sesión."],
+["Margot Ticona Pilco","F",3,"60",15,"pv",90,2,4,"ea","Zona del centro de salud del distrito","Oriento a familias con hijos que estudian fuera o que regresan a casa y deben volver a ponerse de acuerdo."],
+["Noemí Quenta Cahuana","F",3,"43",2,"p",60,6,0,"eq","Cerca de la plaza principal","Inicio mi práctica con supervisión. Me interesa el ánimo de jóvenes que dejaron estudios para trabajar."],
+["Álex Huisa Ccama","M",3,"71",5,"pv",70,7,4,"e","Parte baja del distrito","Ayudo a comparar opciones de formación técnica o universitaria según tu situación real."],
+["Vanessa Larico Yapura","F",4,"34",7,"pv",70,0,1,"ea","Sector cercano a la municipalidad","Trabajo cómo te hablas cuando algo sale mal y qué efecto tiene en tus ganas de intentarlo otra vez."],
+["Anderson Calizaya Ochoa","M",4,"21",3,"p",60,7,0,"e","Zona de la avenida Argentina","Manejo del estrés en quienes combinan instituto y trabajo, con planes semanales sencillos."],
+["Delia Mamani Sucasaca","F",4,"86",19,"p",85,2,4,"ea","Cerca de la parroquia del distrito","Acompaño a familias en duelo en castellano o aimara, respetando sus costumbres."],
+["Roxana Pacci Limachi","F",4,"05",4,"pv",65,3,1,"e","Frente a un parque vecinal","Atiendo rupturas y celos que generan ansiedad. Distinguimos lo que puedes controlar de lo que no."],
+["Eduardo Gutiérrez Arana","M",5,"27",12,"pv",95,5,2,"e","Cerca del centro de Calana","Mi enfoque atiende el presente: qué evitas, qué necesitas y cómo pedirlo con claridad."],
+["Manuel Osorio Peralta","M",5,"08",8,"p",85,6,5,"e","Zona campestre junto a la carretera","Sesiones pausadas para quienes atraviesan una pérdida o una jubilación en la familia."],
+["Hilda Salamanca Nieto","F",5,"64",16,"pv",100,2,2,"ei","Camino a Pachía, a la altura de Calana","Terapia familiar cuando cuidar a un integrante desordena la vida de los demás."],
+["Daniela Ferreyros Aliaga","F",6,"10",6,"v",95,0,3,"ei","Lima","Atención en línea para primeros empleos: plazos, correcciones y miedo a equivocarse."],
+["Adrián Balbuena Sotelo","M",6,"57",9,"v",120,3,5,"ei","Lima","Trabajo dudas sobre relaciones y proyecto de vida en adultos jóvenes, con videollamadas en horario fijo."],
+["Lorena Montalvo Ugarte","F",6,"48",15,"v",140,4,3,"e","Lima","Psicoterapia en línea para pérdidas y desánimo que llevan meses sin ceder."],
+["Claudia Lucía Rivera Zevallos","F",7,"32",5,"v",80,6,4,"e","Arequipa","Exploramos la comparación constante y la sensación de no avanzar al mismo paso que los demás."],
+["Álvaro Núñez Begazo","M",7,"16",11,"v",100,1,2,"e","Arequipa","Conversamos sobre cómo el cansancio termina afectando el trato con la familia."],
+["Sheyla Catari Zegarra","F",8,"02",4,"v",70,7,1,"e","Moquegua","Videoconsulta breve para quienes no logran desconectarse de sus pendientes."],
+["Rubén Nina Valdez","M",8,"56",13,"v",90,2,0,"ea","Moquegua","Atiendo a parejas que viven separadas por trabajo en minería u otros turnos largos."],
+["Constanza Araya Tapia","F",9,"14",7,"v",100,0,6,"e","Arica","Atención por videollamada para estrés y decaimiento, con registros entre sesiones."],
+["Matías Rojas Henríquez","M",9,"73",5,"v",90,7,6,"ei","Arica","Acompaño cambios de carrera y la inquietud de empezar de nuevo."],
+["Fernanda Cisternas Olivares","F",10,"35",9,"v",110,3,6,"e","Iquique","Trabajo autocrítica y relaciones en las que cuesta poner límites."],
+["Benjamín Sepúlveda Cortés","M",11,"03",12,"v",135,0,7,"ei","Santiago","Terapia cognitivo-conductual a distancia para ansiedad social, con metas graduales."],
+["Isidora Leiva Carrasco","F",11,"82",10,"v",145,6,7,"eip","Santiago","Acompaño a quienes viven fuera de su ciudad y enfrentan una pérdida a la distancia."]
+];
+/* =====================================================================
+   5. UTILIDADES
+   ===================================================================== */
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const red = n => Math.round(n * 100) / 100;
+const comision = b => red(b * COMISION);
+const total = b => red(b + comision(b));
+const soles = n => "S/ " + (Number.isInteger(n) ? n : n.toFixed(2));
+const PCT = Math.round(COMISION * 100);
+/* Fechas en hora de Perú (UTC−5): se opera siempre con los campos UTC */
+const ahoraPe = () => new Date(Date.now() - 5 * 36e5);
+const isoDe = d => d.toISOString().slice(0, 10);
+const hoy = () => isoDe(ahoraPe());
+const sumar = (n, base = hoy()) => isoDe(new Date(Date.parse(base + "T00:00:00Z") + n * 864e5));
+const diaSem = iso => new Date(iso + "T00:00:00Z").getUTCDay();
+const fecha = iso => iso.split("-").reverse().join("/");
+const hora = h => `${h % 12 || 12}:00 ${h < 12 ? "a. m." : "p. m."}`;
+const DIAS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const cuando = (iso, h) => (iso === hoy() ? "Hoy" : iso === sumar(1) ? "Mañana" : DIAS[diaSem(iso)] + " " + fecha(iso).slice(0, 5)) + ", " + hora(h);
+const horasHasta = (iso, h) => (Date.parse(`${iso}T${String(h).padStart(2,"0")}:00:00-05:00`) - Date.now()) / 36e5;
+const hash = s => { let x = 2166136261; for (const c of String(s)) x = Math.imul(x ^ c.charCodeAt(0), 16777619); return x >>> 0; };
+const iniciales = n => n.split(" ").slice(0, 2).map(x => x[0]).join("").toUpperCase();
+const promedio = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+
+/* =====================================================================
+   6. ICONOS SVG PROPIOS Y LOGO
+   ===================================================================== */
+const ICO = {
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>', escudo:'<path d="M12 3l7 3v5c0 5-3.500 8.5-7 10-3.500-1.5-7-5-7-10V6z"/><path d="M8.8 12l2.300 2.300 4.200-4.400"/>',
+ estrella:'<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1.100 5.800-5.300-2.900-5.300 2.900 1.100-5.800-4.300-4.100 5.900-.8z"/>',
+ corazon:'<path class="ic-fav" d="M12 20s-8-4.800-8-10.500A4.300 4.300 0 0112 7a4.300 4.300 0 018 2.500C20 15.200 12 20 12 20z"/>',
+ buscar:'<circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21"/>', menu:'<path d="M4 7h16M4 12h16M4 17h10"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ casa:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>', personas:'<circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-3.500 2.700-6 6-6s6 2.500 6 6M16 5a3.300 3.300 0 010 6M18 14.500c2 .8 3 2.800 3 5.500"/>',
+ cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>', reloj:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>',
+ pin:'<path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0113 0c0 5-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/>',
+ video:'<rect x="3" y="7" width="13" height="10" rx="3"/><path d="M16 11l5-3v8l-5-3"/>', onda:'<path d="M3 12c2.500-7 4.500-7 6 0s3.500 7 6 0 3.500-4 6 0"/>',
+ nube:'<path d="M7 18h10a4 4 0 00.5-8 5.500 5.500 0 00-10.700 1A3.500 3.500 0 007 18z"/>', sol:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/>',
+ par:'<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>', brujula:'<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/>',
+ hoja:'<path d="M5 19C5 10 11 5 20 4c0 10-6 15-13 14M4 21c2-5 5-8 10-10"/>', lista:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.500M4 12h.500M4 18h.500"/>',
+ rejilla:'<rect x="4" y="4" width="6" height="6" rx="1.500"/><rect x="14" y="4" width="6" height="6" rx="1.500"/><rect x="4" y="14" width="6" height="6" rx="1.500"/><rect x="14" y="14" width="6" height="6" rx="1.500"/>',
+ mapa:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>', comparar:'<path d="M8 4v16M16 4v16M4 8l4-4 4 4M12 16l4 4 4-4"/>',
+ izq:'<path d="M15 5l-7 7 7 7"/>', der:'<path d="M9 5l7 7-7 7"/>', chat:'<path d="M4 20l1.500-4.500A8 8 0 1112 20a8 8 0 01-4-1z"/>',
+ telefono:'<path d="M5 4h4l2 5-2.500 1.500a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2z"/>',
+ usuario:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-7 8-7s8 3 8 7"/>', externo:'<path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/>'
+};
+const ico = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`;
+const curvaH = () => `<svg class="curva" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 4Q150 22 296 4" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>`;
+const onda = () => `<svg class="onda" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q600 96 1200 8V64H0z" fill="currentColor"/></svg>`;
+const ovalos = (w = 96) => `<svg width="${w}" height="${w}" viewBox="0 0 100 100" fill="none" stroke="#16B5BF" stroke-width="5" aria-hidden="true"><circle cx="50" cy="18" r="11"/><ellipse cx="36" cy="62" rx="24" ry="27"/><ellipse cx="64" cy="62" rx="24" ry="27"/></svg>`;
+/* LOGO: los símbolos #logo y #marca están en el HTML; cambia allí el dibujo */
+
+/* =====================================================================
+   7. IMÁGENES CON RESPALDO DE MARCA
+   ===================================================================== */
+const RESPALDO = '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#E3F6F7" d="M0 0h400v300H0z"/><g fill="none" stroke="#16B5BF" stroke-width="14"><circle cx="200" cy="72" r="28"/><ellipse cx="164" cy="180" rx="60" ry="68"/><ellipse cx="236" cy="180" rx="60" ry="68"/></g><path d="M60 270q140 24 280 0" fill="none" stroke="#FFD28D" stroke-width="10" stroke-linecap="round"/></svg>';
+function falla(img) {
+  const d = document.createElement("div");
+  d.innerHTML = img.dataset.ini ? `<span class="ini">${esc(img.dataset.ini)}</span>` : RESPALDO;
+  const n = d.firstChild; n.setAttribute("role", "img"); n.setAttribute("aria-label", img.alt); n.removeAttribute("aria-hidden");
+  img.replaceWith(n);
+}
+const foto = (id, alt, cls = "", extra = "") => `<div class="foto ${cls}" ${extra}><img src="${pexels(id)}" alt="${esc(alt)}" width="1260" height="840" loading="lazy" decoding="async" onerror="falla(this)"></div>`;
+const avatar = (p, t = 88) => `<div class="avatar" style="--t:${t}px"><img src="${p.foto}" alt="Foto de ${esc(p.nom)}" width="${t}" height="${t}" loading="lazy" data-ini="${iniciales(p.nombre)}" onerror="falla(this)"></div>`;
+
+/* =====================================================================
+   8. DATOS DERIVADOS (una sola fuente de verdad)
+   ===================================================================== */
+const PATRONES = [[1,2,3,4,5],[1,3,5],[2,4,6],[1,2,4,6],[3,4,5,6],[0,2,4],[1,2,3,5,6],[0,1,3,5]];
+const BLOQUES = [[9,10,11,16,17],[15,16,17,18,19],[8,9,10,11,12],[18,19,20],[9,11,15,17,19],[10,12,14,16]];
+const HORAS = [8,9,10,11,12,14,15,16,17,18,19,20];
+const RES_TXT = {
+ 5:["Me explicó el plan desde la primera sesión y eso me dio tranquilidad.","Llegué sin saber cómo empezar y las preguntas me ayudaron a ordenar mis ideas.","Puntualidad exacta y un trato muy respetuoso.","Las tareas entre sesiones fueron cortas y útiles durante los parciales.","Por primera vez sentí que no me estaban juzgando.","Me gustó que revisáramos avances y no solo conversáramos.","La videollamada funcionó bien y el espacio se sintió privado.","Me dio herramientas concretas para las noches en que no podía dormir.","Cambié de terapeuta y aquí encontré una forma de trabajar que me calza.","Escucha con atención y recuerda detalles de la sesión anterior.","Reservé el mismo día y el horario se respetó.","Sus explicaciones son sencillas, sin palabras complicadas.","Me ayudó a hablar en casa de algo que venía evitando.","El consultorio es fácil de ubicar y muy tranquilo."],
+ 4:["Buena sesión, aunque me habría gustado tener más horarios de noche.","El enfoque me sirvió; al inicio me costó entrar en confianza.","Muy profesional. La primera cita fue sobre todo de evaluación.","Recomendable, solo que empezamos unos minutos tarde.","Me ayudó a ordenar prioridades, quisiera sesiones algo más largas.","El audio se cortó una vez, pero recuperamos el tiempo.","Claro y amable. Aún estoy viendo resultados.","Buenos ejercicios, aunque algunos me costaron en semana de exámenes."],
+ 3:["Atención correcta, pero esperaba más orientación práctica.","El estilo no fue exactamente lo que buscaba, aunque el trato fue bueno.","Me costó conseguir un segundo horario que me acomodara."]
+};
+const LETRAS = "ABCDEFGHJLMNPRSTV";
+const NOMBRES = "Camila Diego Valeria Mateo Luciana Sebastián Ximena Joaquín Daniela Adrián Fiorella Renzo Alessandra Bruno Mariafé Gonzalo Nicole Kevin Brenda Piero Andrea Franco Milagros Álvaro Rocío Jair Katherine Marco Paola Cristian Lucero Aldo Sofía Iván Abigail Rodrigo Gianella Luis Nayeli Fabián".split(" ");
+let nAutor = 0;
+function autor(nombre, apellido, seed) {
+  const usuario = "@" + (nombre + apellido).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase() + (10 + nAutor++);
+  return {nom:`${nombre} ${apellido}.`, usuario, seed};
+}
+/* Foto de perfil del autor: persona (randomuser.me) o imagen cualquiera (picsum.photos) */
+const fotoAutor = r => { const n = r.nom || r.a || "Paciente";
+  return `<div class="av-u"><img src="${r.foto || "https://picsum.photos/seed/" + encodeURIComponent(r.usuario || n) + "/96"}" alt="Foto de perfil de ${esc(n)}" width="48" height="48" loading="lazy" data-ini="${esc(iniciales(n))}" onerror="falla(this)"></div>`; };
+/* Solo algunas reseñas sobre el servicio (no sobre temas personales) llevan foto de una persona */
+const DE_SERVICIO = /Puntualidad|Reservé el mismo|consultorio es fácil|videollamada funcionó|explicaciones son sencillas|horarios de noche|El audio|Claro y amable|Atención correcta/;
+const caras = {F:61, M:41};
+const autorH = r => `<div class="autor">${fotoAutor(r)}<div><strong>${esc(r.nom || r.a)}</strong><span>${esc(r.usuario || "@paciente")}</span></div></div>`;
+function crearPerfiles() {
+  const cont = {F:0, M:0}, porLugar = {};
+  return RAW.map((r, i) => {
+    const [nombre,g,l,esp,anios,mod,base,enf,uni,idi,ref,desc] = r, id = i + 1, h = hash(nombre);
+    const n = ++cont[g], k = porLugar[l] = (porLugar[l] || 0) + 1;
+    const ang = k * 2.4, rad = (l < 6 ? .0022 : .006) * Math.sqrt(k);      // puntos distintos en espiral
+    const horario = {};
+    PATRONES[h % PATRONES.length].forEach(d => horario[d] = d === 0 ? [9,10,11,16,17,18] : d === 6 ? [9,10,11,12] : BLOQUES[(h >>> 3) % BLOQUES.length]);
+    const nRes = 3 + (id * 7) % 10, usados = new Set(), resenas = [];
+    for (let j = 0; j < nRes; j++) {
+      const x = hash(nombre + j), s = x % 100 < 68 ? 5 : x % 100 < 93 ? 4 : 3, pool = RES_TXT[s];
+      let t = (x >>> 7) % pool.length;
+      for (let q = 0; q < pool.length && usados.has(s + "-" + t); q++) t = (t + 1) % pool.length;
+      usados.add(s + "-" + t);
+      resenas.push({s, t:pool[t], ...autor(NOMBRES[(x >>> 3) % NOMBRES.length], LETRAS[(x >>> 9) % LETRAS.length], hash(nombre + "a" + j)), d:sumar(-(6 + j * 17 + x % 13))});
+    }
+    const chile = l >= 9;
+    const conCara = id % 3 === 1 && resenas.find(r => DE_SERVICIO.test(r.t));
+    if (conCara) { const sx = NOMBRES.indexOf(conCara.nom.split(" ")[0]) % 2 ? "M" : "F";
+      conCara.g = sx; conCara.foto = `https://randomuser.me/api/portraits/${sx === "F" ? "women" : "men"}/${caras[sx]++}.jpg`; }
+    return {id, nombre, nom:`Lic. ${nombre}`, g, l, lugar:LUG[l][0], tacna:l < 6, esp:[...esp].map(Number), anios, mod, base, enf, uni,
+      idiomas:[...idi].map(c => IDI[c]), ref, desc,
+      reg: chile ? `Registro CL-${40000 + id * 137}` : `CPsP ${(21000 + id * 613) % 60000 + 4000}`,
+      foto:`https://randomuser.me/api/portraits/${g === "F" ? "women" : "men"}/${n}.jpg`,
+      lat: +(LUG[l][1] + rad * Math.sin(ang)).toFixed(5), lng: +(LUG[l][2] + rad * Math.cos(ang)).toFixed(5),
+      horario, resenas, egreso: ahoraPe().getUTCFullYear() - anios - 1, posgrado: anios >= 3};
+  });
+}
+const PSI = crearPerfiles();
+const P = id => PSI.find(p => p.id === +id);
+const lugarTxt = p => p.tacna ? p.lugar + ", Tacna" : p.lugar;
+const modTxt = p => p.mod === "pv" ? "Presencial y virtual" : p.mod === "p" ? "Presencial" : "Virtual";
+
+/* Dos números distintos del banco de imágenes pueden traer la misma cara:
+   se compara una miniatura de cada foto y, si se repite, se usa un número libre (0 a 99). */
+function huella(url) {
+  return new Promise(ok => {
+    const i = new Image(); i.crossOrigin = "anonymous";
+    i.onload = () => { try { const c = document.createElement("canvas"); c.width = c.height = 16; const x = c.getContext("2d"); x.drawImage(i, 0, 0, 16, 16); ok(x.getImageData(0, 0, 16, 16).data); } catch (e) { ok(null); } };
+    i.onerror = () => ok(null);
+    i.src = url;
+  });
+}
+const parecidas = (a, b) => { let d = 0; for (let k = 0; k < a.length; k += 4) d += Math.abs(a[k] - b[k]) + Math.abs(a[k + 1] - b[k + 1]) + Math.abs(a[k + 2] - b[k + 2]); return d / (a.length / 4 * 3) < 6; };
+async function evitarFotosRepetidas() {
+  const todos = [...PSI, ...PSI.flatMap(p => p.resenas.filter(r => r.foto))];
+  const huellas = await Promise.all(todos.map(p => huella(p.foto))), vistas = [];
+  const usadas = new Set(todos.map(p => p.foto));
+  const libres = {F:[], M:[]};
+  for (const [g, c] of [["F","women"],["M","men"]]) for (let n = 0; n < 100; n++) { const u = `https://randomuser.me/api/portraits/${c}/${n}.jpg`; if (!usadas.has(u)) libres[g].push(u); }
+  for (const [i, p] of todos.entries()) {
+    let h = huellas[i]; if (!h) continue;
+    let url = p.foto;
+    while (h && vistas.some(v => parecidas(v, h)) && libres[p.g].length) { url = libres[p.g].shift(); h = await huella(url); }
+    if (h) vistas.push(h);
+    if (url !== p.foto) { $$(`img[src="${p.foto}"]`).forEach(img => img.src = url); p.foto = url; }
+  }
+}
+
+/* =====================================================================
+   9. ESTADO Y ALMACENAMIENTO (nunca tarjeta, contraseñas ni motivo)
+   ===================================================================== */
+const CLAVE = "psiconecta.v2";
+const inicial = () => ({bk:[], fav:[], user:null, rev:{}, sched:{}, reqs:[], stats:{busq:0, conv:0, pend:false}, seq:0});
+let DB = inicial();
+try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g && Array.isArray(g.bk)) DB = Object.assign(inicial(), g); } catch (e) { /* sin almacenamiento */ }
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(DB)); } catch (e) { /* sin almacenamiento */ } };
+/* Una búsqueda cuenta una vez por recorrido; la siguiente reserva la marca como concretada */
+let buscando = false;
+function contarBusqueda() { if (!buscando) { buscando = true; DB.stats.busq++; DB.stats.pend = true; guardar(); } }
+
+const resenasDe = p => [...(DB.rev[p.id] || []), ...p.resenas];
+const nota = p => promedio(resenasDe(p).map(r => r.s));
+const horarioDe = p => DB.sched[p.id] || p.horario;
+const reservaEn = (p, f, h) => DB.bk.find(b => b.pid === p.id && b.f === f && b.h === h && b.st !== "Cancelada");
+/* Ocupación simulada: una parte fija de las franjas ya está tomada */
+const ocupadoDemo = (p, f, h) => hash(p.id + f + h) % 10 < 3;
+function libres(p, f) {
+  const t = ahoraPe(), hoyIso = isoDe(t);
+  if (f < hoyIso || f > sumar(75)) return [];
+  return (horarioDe(p)[diaSem(f)] || []).filter(h => (f > hoyIso || h > t.getUTCHours()) && !ocupadoDemo(p, f, h) && !reservaEn(p, f, h));
+}
+function proximo(p) {
+  for (let i = 0; i <= 60; i++) { const f = sumar(i), s = libres(p, f); if (s.length) return {f, h:s[0], i}; }
+  return null;
+}
+const proxTxt = p => { const n = proximo(p); return n ? cuando(n.f, n.h) : "Sin horarios en 60 días"; };
+
+/* =====================================================================
+   10. PIEZAS DE INTERFAZ REUTILIZABLES
+   ===================================================================== */
+const valor = p => `<span class="valor" title="Valoración media">${ico("estrella")}${nota(p).toFixed(1)}</span> <span class="mut peq">(${resenasDe(p).length} reseñas)</span>`;
+const verificado = () => `<span class="insignia">${ico("escudo")}Verificado</span>`;
+const opciones = (lista, val) => lista.map(([v, t]) => `<option value="${v}"${String(val) === String(v) ? " selected" : ""}>${t}</option>`).join("");
+const oEsp = () => [["","Todas"], ...ESP.map((e, i) => [i, e])];
+const oLug = () => [["","Cualquier ubicación"], ["tacna","Toda Tacna"], ...LUG.map((l, i) => [i, l[0]])];
+const oMod = [["","Cualquier modalidad"],["p","Presencial"],["v","Virtual"]];
+const campo = (id, etiqueta, tipo = "text", val = "", attr = "") => `<div class="campo"><label for="${id}">${etiqueta}</label><input id="${id}" name="${id}" type="${tipo}" value="${esc(val)}" aria-describedby="${id}-e" ${attr}><span class="error" id="${id}-e"></span></div>`;
+const area = (id, etiqueta, attr = "", val = "") => `<div class="campo"><label for="${id}">${etiqueta}</label><textarea id="${id}" name="${id}" aria-describedby="${id}-e" ${attr}>${esc(val)}</textarea><span class="error" id="${id}-e"></span></div>`;
+const sel = (id, etiqueta, lista, val = "") => `<div class="campo"><label for="${id}">${etiqueta}</label><select id="${id}" name="${id}" aria-describedby="${id}-e">${opciones(lista, val)}</select><span class="error" id="${id}-e"></span></div>`;
+function error(id, msg) {
+  const e = $("#" + id + "-e"), i = $("#" + id);
+  if (e) e.textContent = msg || "";
+  if (i) i.setAttribute("aria-invalid", msg ? "true" : "false");
+  return !msg;
+}
+/* valida una lista [id, mensajeDeError] y enfoca el primer campo con error */
+function validar(reglas) {
+  const malos = reglas.filter(([id, m]) => !error(id, m));
+  if (malos.length) { const el = $("#" + malos[0][0]); if (el) (el.matches("input,select,textarea") ? el : $("input", el) || el).focus(); }
+  return !malos.length;
+}
+const esCorreo = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const val = id => ($("#" + id)?.value || "").trim();
+
+function toast(msg) {
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
+  $("#toasts").append(t); setTimeout(() => t.remove(), 4200);
+}
+function modal(titulo, cuerpo, ancho) {
+  const d = $("#dlg"); d.className = ancho ? "ancho" : "";
+  d.innerHTML = `<div class="dlg-c"><div class="dlg-cab"><h2 id="dlg-t">${titulo}</h2><button class="ibtn" data-a="cerrar" aria-label="Cerrar">${ico("x")}</button></div>${cuerpo}</div>`;
+  if (!d.open) d.showModal();
+}
+const cerrarModales = () => $$("dialog[open]").forEach(d => d.close());
+/* =====================================================================
+   11. INICIO
+   ===================================================================== */
+const PASOS = [["Busca","Elige especialidad, distrito o modalidad. No necesitas crear una cuenta para mirar."],["Compara","Revisa precio final, reseñas y el próximo horario libre de cada profesional."],["Reserva y paga","Escoge la hora y paga con tarjeta, Yape o Plin en la misma página."],["Asiste a tu cita","Presencial o por videollamada, con tu código de reserva."]];
+const FAQ = [
+ ["¿Los psicólogos están colegiados?","Cada perfil muestra su número de colegiatura y la insignia Verificado."],
+ ["Es mi primera vez, ¿cómo elijo?","Empieza por lo que te preocupa hoy y filtra por esa especialidad. Lee la descripción y las reseñas; si no te acomoda, puedes cambiar de profesional en la siguiente cita."],
+ ["¿Cuánto cuesta una sesión?","Cada profesional tiene su propio precio por sesión. El que ves en su perfil es el total que pagas."],
+ ["¿Puedo reprogramar o cancelar?","Sí, sin costo hasta 24 horas antes. Con menos anticipación el pago no se devuelve."],
+ ["¿Cómo es una cita virtual?","En tu confirmación recibes el acceso a la videollamada. Busca un lugar privado, con audífonos si puedes."],
+ ["¿Psiconecta da la terapia?","No. Psiconecta conecta y gestiona la reserva; cada psicólogo atiende de forma independiente."]
+];
+const faqH = lista => lista.map(([q, a]) => `<details><summary>${q}</summary><p class="mut">${a}</p></details>`).join("");
+const pasosH = lista => `<ol class="pasos">${lista.map(([t, d]) => `<li><h3>${t}</h3><p class="mut">${d}</p></li>`).join("")}</ol>`;
+
+function buscadorH() {
+  return `<form class="buscador" id="f-hero" aria-label="Buscar psicólogos">
+  <div><label for="h-esp">Especialidad</label><select id="h-esp">${opciones(oEsp())}</select></div>
+  <div><label for="h-lug">Ubicación</label><select id="h-lug">${opciones(oLug())}</select></div>
+  <div><label for="h-mod">Modalidad</label><select id="h-mod">${opciones(oMod)}</select></div>
+  <button class="btn am">${ico("buscar")}Buscar</button></form>`;
+}
+function destacadoH(p) {
+  return `<article class="tarj alza dest">${avatar(p, 96)}
+  <h3 style="margin:12px 0 4px">${p.nom}</h3><p class="peq mut" style="margin-bottom:8px">${p.esp.map(i => ESP[i]).join(", ")}</p>
+  <p>${valor(p)}</p><p class="peq">Próximo horario libre<br><strong>${proxTxt(p)}</strong></p>
+  <a class="btn b2 sm" href="#psicologo/${p.id}">Ver perfil<span class="sr"> de ${p.nom}</span></a></article>`;
+}
+function pInicio() {
+  const tac = PSI.filter(p => p.tacna), media = promedio(PSI.flatMap(p => resenasDe(p).map(r => r.s)));
+  const dest = [...tac].sort((a, b) => nota(b) - nota(a)).slice(0, 8);
+  const pronto = PSI.filter(p => { const n = proximo(p); return n && n.i <= 1; }).length;
+  const primero = tac.map(p => [p, proximo(p)]).filter(x => x[1]).sort((a, b) => (a[1].i * 24 + a[1].h) - (b[1].i * 24 + b[1].h))[0];
+  const rec = PSI.flatMap(p => resenasDe(p).filter(r => r.s === 5).map(r => ({...r, p}))).sort((a, b) => !!b.foto - !!a.foto || b.d.localeCompare(a.d));
+  const muestra = []; rec.forEach(r => { if (muestra.length < 3 && !muestra.some(m => m.t === r.t || m.p === r.p)) muestra.push(r); });
+  return `
+<section class="hero"><div class="cont">
+  <div class="hero-g">
+    <div><h1>Encuentra psicólogos verificados en Tacna y agenda tu cita en minutos</h1>${curvaH()}
+      <p class="lead">Compara precios, reseñas y horarios libres. Reserva presencial o por videollamada, sin llamadas ni esperas para saber si hay cupo.</p></div>
+    <div class="hero-foto">
+      <div class="ventana"><img src="${pexels(IMG.hero)}" alt="Fotografía de ambiente sobre atención psicológica" width="1260" height="840" loading="lazy" onerror="falla(this)"></div>
+      <svg class="trazo" viewBox="0 0 500 540" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="262" cy="86" r="76"/><ellipse cx="184" cy="344" rx="170" ry="186"/><ellipse cx="340" cy="356" rx="152" ry="176" stroke="#FFD28D" stroke-width="7"/></svg>
+      ${primero ? `<a class="flota" href="#psicologo/${primero[0].id}">Próximo horario libre en Tacna<strong>${cuando(primero[1].f, primero[1].h)}</strong>${primero[0].lugar}</a>` : ""}
+    </div>
+  </div>
+  ${buscadorH()}
+</div></section>
+
+<div class="cont"><ul class="cifras">
+  <li><strong>${PSI.length}</strong>profesionales verificados</li>
+  <li><strong>${new Set(tac.map(p => p.l)).size}</strong>distritos de Tacna</li>
+  <li><strong>${media.toFixed(1)}</strong>valoración media de 5</li>
+  <li><strong>${pronto}</strong>con horario libre hoy o mañana</li></ul></div>
+
+<section class="sec"><div class="cont"><h2>¿Qué te trae por aquí?</h2>
+  <ul class="esp">${ESP.map((e, i) => `<li><a href="#psicologos" data-esp="${i}"><span>${ico(ESP_ICO[i])}</span>${e}<em>${PSI.filter(p => p.esp.includes(i)).length} profesionales</em></a></li>`).join("")}</ul></div></section>
+
+<section class="sec suave"><div class="cont"><div class="fila entre"><div><h2>Mejor valorados en Tacna</h2><p class="mut">Ordenados por el promedio de sus reseñas.</p></div>
+  <div class="fila"><button class="ibtn" data-a="carrusel" data-n="-1" aria-label="Ver anteriores">${ico("izq")}</button><button class="ibtn" data-a="carrusel" data-n="1" aria-label="Ver siguientes">${ico("der")}</button></div></div>
+  <div class="carrusel" id="carrusel" tabindex="0" role="region" aria-label="Profesionales destacados">${dest.map(destacadoH).join("")}</div></div></section>
+
+<section class="sec"><div class="cont duo">${foto(IMG.como, "Fotografía de ambiente sobre una sesión de acompañamiento", "lente")}
+  <div><h2>Cómo funciona</h2>${pasosH(PASOS)}<a class="btn b2" href="#como-funciona">Ver el recorrido completo</a></div></div></section>
+
+<section class="sec calido"><div class="cont"><h2>Por qué Psiconecta</h2><ul class="porque">
+  <li>${ico("escudo")}<h3>Colegiatura verificada</h3><p>El número de colegiatura está visible en cada perfil antes de que reserves.</p></li>
+  <li>${ico("pin")}<h3>Red local con horarios reales</h3><p>${tac.length} profesionales en Tacna con agenda propia: lo que ves libre se puede reservar.</p></li>
+  <li>${ico("reloj")}<h3>Menos espera para tu cita</h3><p>Filtra por hoy o mañana. Ahora mismo ${pronto} profesionales tienen un horario libre en ese plazo.</p></li>
+  <li>${ico("estrella")}<h3>Reseñas solo de pacientes atendidos</h3><p>El botón para calificar aparece únicamente después de una cita terminada.</p></li></ul></div></section>
+
+<section class="sec"><div class="cont"><h2>Dónde atendemos en Tacna</h2><p class="mut">Toca un distrito para ver a sus profesionales. Quienes atienden desde otras ciudades lo hacen por videollamada.</p>
+  <div id="mapa-inicio"></div></div></section>
+
+<section class="sec suave"><div class="cont"><h2>Lo que cuentan después de su cita</h2><div class="rej r3">
+  ${muestra.map(r => `<figure class="tarj rv" style="margin:0">${autorH(r)}<span class="valor" style="margin-top:12px">${ico("estrella")}${r.s}.0</span><blockquote style="margin-top:12px;font-size:1.15rem">${esc(r.t)}</blockquote><figcaption class="mut peq">${fecha(r.d)}. Cita con <a href="#psicologo/${r.p.id}">${r.p.nom}</a></figcaption></figure>`).join("")}</div></div></section>
+
+<section class="sec"><div class="cont duo" style="align-items:start"><div><h2>Preguntas frecuentes</h2><p class="mut">Si no encuentras tu duda, <a href="#contacto">escríbenos</a>.</p></div><div>${faqH(FAQ)}</div></div></section>
+
+<section class="sec oscuro"><div class="cont duo"><div><h2>¿Eres psicólogo o psicóloga?</h2><p>Publica tu perfil, define tus horarios y recibe reservas en línea.</p>
+  <div class="fila"><a class="btn am" href="#para-psicologos">Conocer el plan profesional</a><a class="btn b2" href="#panel">Ver el panel</a></div></div>
+  <div style="text-align:center" aria-hidden="true">${ovalos(220)}</div></div></section>`;
+}
+
+/* =====================================================================
+   12. MAPA DE COBERTURA (esquema propio, sin librerías)
+   ===================================================================== */
+const POS = [[34,65],[55,83],[62,49],[30,47],[43,28],[80,14]];  // % x, y por distrito
+function mapaH(lista, activo, accion) {
+  const otros = lista.filter(p => !p.tacna).length;
+  return `<div class="mapa">
+  <svg viewBox="0 0 100 75" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-5 68Q35 55 55 38T105 5" fill="none" stroke="#fff" stroke-width="3"/><path d="M5 -5Q30 30 45 45T75 85" fill="none" stroke="#fff" stroke-width="2"/>
+    <path d="M-5 45Q50 62 105 40" fill="none" stroke="#16B5BF" stroke-width=".6" stroke-dasharray="2 2"/>
+    <ellipse cx="78" cy="56" rx="17" ry="14" fill="none" stroke="#fff" stroke-width="2"/><ellipse cx="90" cy="56" rx="17" ry="14" fill="none" stroke="#fff" stroke-width="2"/></svg>
+  ${LUG.slice(0, 6).map((l, i) => { const n = lista.filter(p => p.l === i).length;
+    return `<button type="button" class="burbuja" style="left:${POS[i][0]}%;top:${POS[i][1]}%;--d:${44 + Math.min(n, 12) * 2}px" data-a="${accion}" data-l="${i}" aria-pressed="${String(activo) === String(i)}" aria-label="${l[0]}: ${n} profesionales"${n ? "" : " disabled"}><b>${n}</b><span>${l[0]}</span></button>`; }).join("")}
+  </div><p class="peq mut" style="margin-top:8px">Esquema sin escala. ${otros} atienden solo por videollamada desde otras ciudades.</p>`;
+}
+function filaMapaH(p) {
+  return `<li>${avatar(p, 48)}<div><strong>${p.nom}</strong><br><span class="peq mut">${p.lugar}. ${soles(total(p.base))}</span></div>
+  <button class="ibtn" data-a="ubicar" data-id="${p.id}" aria-label="Ver ubicación de ${p.nom}">${ico("pin")}</button>
+  <a class="ibtn" href="#psicologo/${p.id}" aria-label="Ver perfil de ${p.nom}">${ico("der")}</a></li>`;
+}
+function zonaMapa(lista, activo, accion) {
+  const sub = activo === "" || activo === "tacna" ? lista : lista.filter(p => p.l === +activo);
+  return `<div class="mapa-z"><div>${mapaH(lista, activo, accion)}<div id="visor" aria-live="polite"></div></div>
+  <div class="tarj plana"><h3>${sub.length} profesionales</h3><ul class="lista-mapa">${sub.map(filaMapaH).join("")}</ul></div></div>`;
+}
+function gmapH(p) {
+  const q = `${p.lat},${p.lng}`, v = p.mod === "v";
+  return `<p style="margin-bottom:8px"><strong>${v ? p.lugar + ". Atiende por videollamada" : lugarTxt(p) + ". " + p.ref}</strong></p>
+  <iframe class="gmap" src="https://maps.google.com/maps?q=${q}&z=15&output=embed" title="Mapa de ${p.nom} en ${p.lugar}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <div class="fila" style="margin-top:12px"><a class="btn b2 sm" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${ico("externo")}Abrir en Google Maps</a>
+  ${v ? "" : `<a class="btn sm" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">${ico("pin")}Cómo llegar</a>`}</div>`;
+}
+
+/* =====================================================================
+   13. DIRECTORIO
+   ===================================================================== */
+const FDEF = {q:"", esp:"", mod:"", lug:"", precio:"", exp:"", gen:"", idi:"", disp:""};
+const UI = {f:{...FDEF}, orden:"prox", vista:"list", pag:1, comp:[], filtros:false, favs:false};
+const OPF = {
+  esp:["Especialidad", oEsp], mod:["Modalidad", () => oMod], lug:["Ubicación", oLug],
+  precio:["Precio final por sesión", () => [["","Cualquier precio"],["a","Hasta S/ 90"],["b","De S/ 90 a S/ 120"],["c","De S/ 120 a S/ 150"],["d","Más de S/ 150"]]],
+  exp:["Experiencia", () => [["","Cualquiera"],["3","3 años o más"],["5","5 años o más"],["10","10 años o más"]]],
+  gen:["Género del profesional", () => [["","Cualquiera"],["F","Mujer"],["M","Hombre"]]],
+  idi:["Idioma", () => [["","Cualquiera"], ...Object.values(IDI).map(x => [x, x])]],
+  disp:["Disponibilidad", () => [["","Cualquiera"],["hoy","Hoy"],["man","Mañana"],["sem","Esta semana"]]]
+};
+const enPrecio = (x, r) => r === "a" ? x <= 90 : r === "b" ? x > 90 && x <= 120 : r === "c" ? x > 120 && x <= 150 : x > 150;
+const sinTildes = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+function filtrar() {
+  const f = UI.f, q = sinTildes(f.q.trim());
+  const r = PSI.filter(p =>
+    (!q || sinTildes([p.nombre, p.lugar, ENF[p.enf], ...p.esp.map(i => ESP[i])].join(" ")).includes(q)) &&
+    (f.esp === "" || p.esp.includes(+f.esp)) && (!f.mod || p.mod.includes(f.mod)) &&
+    (f.lug === "" || (f.lug === "tacna" ? p.tacna : p.l === +f.lug)) &&
+    (!f.precio || enPrecio(total(p.base), f.precio)) && (!f.exp || p.anios >= +f.exp) &&
+    (!f.gen || p.g === f.gen) && (!f.idi || p.idiomas.includes(f.idi)) && (!UI.favs || DB.fav.includes(p.id)) &&
+    (!f.disp || (f.disp === "hoy" ? libres(p, hoy()).length : f.disp === "man" ? libres(p, sumar(1)).length : (proximo(p)?.i ?? 99) <= 7)));
+  const prox = new Map(r.map(p => { const n = proximo(p); return [p.id, n ? n.i * 24 + n.h : 1e9]; }));
+  const ord = {prox:(a, b) => prox.get(a.id) - prox.get(b.id), precio:(a, b) => a.base - b.base, precio2:(a, b) => b.base - a.base, exp:(a, b) => b.anios - a.anios, nota:(a, b) => nota(b) - nota(a)};
+  return r.sort((a, b) => ord[UI.orden](a, b) || a.id - b.id);
+}
+function tarjetaH(p) {
+  const fav = DB.fav.includes(p.id), comp = UI.comp.includes(p.id);
+  return `<article class="tarj alza pro">
+  <div class="pro-cab"><div>${avatar(p, 88)}</div>
+    <div style="flex:1;min-width:0">${verificado()}<h3><a href="#psicologo/${p.id}">${p.nom}</a></h3><div>${valor(p)}</div></div>
+    <button class="ibtn" data-a="fav" data-id="${p.id}" aria-pressed="${fav}" aria-label="Favorito: ${p.nom}">${ico("corazon")}</button></div>
+  <div class="pro-datos"><div class="fila" style="margin-bottom:12px">${p.esp.map(i => `<span class="chip">${ESP[i]}</span>`).join("")}</div>
+    <div class="fila peq mut"><span class="fila">${ico("pin")}${p.lugar}</span><span class="fila">${ico(p.mod === "v" ? "video" : "personas")}${modTxt(p)}</span><span>${p.anios} ${p.anios === 1 ? "año" : "años"} de experiencia</span></div></div>
+  <div class="pro-lado"><div class="precio">${soles(total(p.base))}<small>precio final</small></div>
+    <div class="prox">${ico("reloj")}<span>${proxTxt(p)}</span></div>
+    <div class="acc"><a class="btn b2 sm" href="#psicologo/${p.id}">Ver perfil</a><button class="btn sm" data-a="reservar" data-id="${p.id}">Reservar</button></div>
+    <label class="ck peq"><input type="checkbox" data-comp="${p.id}"${comp ? " checked" : ""}> Comparar</label></div></article>`;
+}
+function pDirectorio() {
+  return `<section class="suave cab-dir"><div class="cont duo"><div><h1>Elige con quién hablar</h1>
+    <p class="mut">${PSI.length} profesionales con colegiatura verificada, en Tacna y por videollamada.</p>
+    <label for="q" class="sr">Buscar por nombre, especialidad, enfoque o distrito</label>
+    <input id="q" type="search" placeholder="Busca por nombre, especialidad o distrito" value="${esc(UI.f.q)}" autocomplete="off"></div>
+    <div class="racimo">${foto(IMG.dir1, "Fotografía de ambiente de un espacio de consulta")}${foto(IMG.dir2, "Fotografía de ambiente de una conversación")}</div></div></section>
+  <div class="cont dir">
+    <button class="btn b2 btn-filtros" data-a="filtros" aria-expanded="${UI.filtros}" aria-controls="filtros">${ico("menu")}Filtros</button>
+    <aside class="tarj plana filtros${UI.filtros ? " abierto" : ""}" id="filtros" aria-label="Filtros">
+      ${Object.entries(OPF).map(([k, [t, o]]) => `<div class="campo"><label for="f-${k}">${t}</label><select id="f-${k}" data-f="${k}">${opciones(o(), UI.f[k])}</select></div>`).join("")}
+      <label class="ck"><input type="checkbox" id="f-favs"${UI.favs ? " checked" : ""}> Solo mis favoritos</label>
+      <button class="btn b2 full" data-a="limpiar">Limpiar filtros</button></aside>
+    <div><div class="fila entre" style="margin-bottom:12px"><p id="cont-res" aria-live="polite" style="margin:0;font-weight:800"></p>
+      <div class="fila"><label for="orden" class="sr">Ordenar por</label><select id="orden" style="width:auto">${opciones([["prox","Próximo horario"],["precio","Menor precio"],["precio2","Mayor precio"],["nota","Mejor valoración"],["exp","Más experiencia"]], UI.orden)}</select>
+      <div class="seg" role="group" aria-label="Tipo de vista">${[["list","lista","Lista"],["grid","rejilla","Cuadrícula"],["map","mapa","Mapa"]].map(([v, i, t]) => `<button data-a="vista" data-v="${v}" aria-pressed="${UI.vista === v}" aria-label="${t}">${ico(i)}<span class="sr">${t}</span></button>`).join("")}</div></div></div>
+      <div id="chips" class="fila" style="margin-bottom:16px"></div><div id="res"></div><nav id="pag" class="pag" aria-label="Paginación"></nav></div>
+  </div><div id="bandeja"></div>`;
+}
+function pintarResultados() {
+  const l = filtrar(), pags = Math.max(1, Math.ceil(l.length / 12));
+  UI.pag = Math.min(UI.pag, pags);
+  $("#cont-res").textContent = l.length === 1 ? "1 profesional" : `${l.length} profesionales`;
+  const chips = Object.entries(UI.f).filter(([, v]) => v !== "").map(([k, v]) => [k, k === "q" ? `“${v}”` : OPF[k][1]().find(o => String(o[0]) === String(v))[1]]);
+  if (UI.favs) chips.push(["favs", "Favoritos"]);
+  $("#chips").innerHTML = chips.map(([k, t]) => `<button class="chip" data-a="quitar" data-k="${k}" aria-label="Quitar filtro ${esc(t)}">${esc(t)} ${ico("x")}</button>`).join("");
+  const res = $("#res"), pag = $("#pag");
+  pag.innerHTML = "";
+  if (!l.length) {
+    res.className = ""; res.innerHTML = `<div class="tarj vacio">${ovalos()}<h3>Nadie coincide con esos filtros</h3><p class="mut">Quita un filtro, amplía el precio o prueba con atención virtual.</p><button class="btn" data-a="limpiar">Limpiar filtros</button></div>`;
+  } else if (UI.vista === "map") {
+    res.className = ""; res.innerHTML = zonaMapa(l, UI.f.lug, "mapa-dir");
+  } else {
+    res.className = "res " + UI.vista;
+    res.innerHTML = l.slice((UI.pag - 1) * 12, UI.pag * 12).map(tarjetaH).join("");
+    if (pags > 1) pag.innerHTML = `<button class="ibtn" data-a="pag" data-n="${UI.pag - 1}"${UI.pag === 1 ? " disabled" : ""} aria-label="Página anterior">${ico("izq")}</button>` +
+      Array.from({length:pags}, (_, i) => `<button class="ibtn" data-a="pag" data-n="${i + 1}"${i + 1 === UI.pag ? ' aria-current="page"' : ""} aria-label="Página ${i + 1}">${i + 1}</button>`).join("") +
+      `<button class="ibtn" data-a="pag" data-n="${UI.pag + 1}"${UI.pag === pags ? " disabled" : ""} aria-label="Página siguiente">${ico("der")}</button>`;
+  }
+  pintarBandeja();
+}
+function pintarBandeja() {
+  const b = $("#bandeja"); if (!b) return;
+  b.innerHTML = UI.comp.length ? `<div class="bandeja oscuro" role="region" aria-label="Comparador"><span><strong>${UI.comp.length} de 3</strong> para comparar: ${UI.comp.map(i => P(i).nombre.split(" ")[0]).join(", ")}</span>
+  <span class="fila"><button class="btn am sm" data-a="comparar">${ico("comparar")}Comparar</button><button class="btn b2 sm" data-a="vaciar">Quitar</button></span></div>` : "";
+}
+function modalComparar() {
+  const l = UI.comp.map(P);
+  const filas = [["Precio final", p => soles(total(p.base))], ["Valoración", p => `${nota(p).toFixed(1)} (${resenasDe(p).length})`], ["Próximo horario", proxTxt], ["Especialidades", p => p.esp.map(i => ESP[i]).join(", ")], ["Enfoque", p => ENF[p.enf]], ["Experiencia", p => p.anios + " años"], ["Modalidad", modTxt], ["Ubicación", lugarTxt], ["Idiomas", p => p.idiomas.join(", ")]];
+  modal("Comparar profesionales", `<div class="tabla"><table><tr><th></th>${l.map(p => `<th>${avatar(p, 64)}<a href="#psicologo/${p.id}">${p.nom}</a></th>`).join("")}</tr>
+  ${filas.map(([t, f]) => `<tr><th scope="row">${t}</th>${l.map(p => `<td>${f(p)}</td>`).join("")}</tr>`).join("")}
+  <tr><th></th>${l.map(p => `<td><button class="btn sm" data-a="reservar" data-id="${p.id}">Reservar</button></td>`).join("")}</tr></table></div>`, true);
+}
+
+/* =====================================================================
+   14. PERFIL Y CALENDARIO
+   ===================================================================== */
+const CAL = {pid:0, mes:0, f:"", h:null};
+function elegirPro(pid) { if (CAL.pid !== pid) Object.assign(CAL, {pid, mes:0, f:"", h:null}); }
+function calendarioH(p) {
+  if (CAL.f && !libres(p, CAL.f).includes(CAL.h)) CAL.h = null;
+  const t = ahoraPe(), base = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + CAL.mes, 1));
+  const y = base.getUTCFullYear(), m = base.getUTCMonth(), n = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  let c = ["Do","Lu","Ma","Mi","Ju","Vi","Sá"].map(d => `<span class="dn" aria-hidden="true">${d}</span>`).join("") + "<span></span>".repeat(base.getUTCDay());
+  for (let d = 1; d <= n; d++) {
+    const f = isoDe(new Date(Date.UTC(y, m, d))), k = libres(p, f).length;
+    c += `<button type="button" class="dia${k ? " libre" : ""}" data-a="dia" data-f="${f}"${k ? "" : " disabled"} aria-pressed="${CAL.f === f}" aria-label="${fecha(f)}, ${k ? k + " horarios libres" : "sin horarios"}">${d}</button>`;
+  }
+  const hs = CAL.f ? libres(p, CAL.f) : [];
+  return `<div class="cal-cab"><button type="button" class="ibtn" data-a="mes" data-n="-1"${CAL.mes === 0 ? " disabled" : ""} aria-label="Mes anterior">${ico("izq")}</button><strong aria-live="polite">${MESES[m]} ${y}</strong><button type="button" class="ibtn" data-a="mes" data-n="1"${CAL.mes >= 2 ? " disabled" : ""} aria-label="Mes siguiente">${ico("der")}</button></div>
+  <div class="cal">${c}</div>${CAL.f ? `<h4 style="margin-top:16px">${DIAS[diaSem(CAL.f)]} ${fecha(CAL.f)}</h4><div class="horas">${hs.map(h => `<button type="button" class="hora" data-a="hora" data-h="${h}" aria-pressed="${CAL.h === h}">${hora(h)}</button>`).join("")}</div>` : `<p class="peq mut" style="margin-top:12px">Los días resaltados tienen horarios libres (hora de Perú).</p>`}`;
+}
+function pintarCal() {
+  const c = $("#cal"); if (!c) return;
+  const foco = document.activeElement?.closest?.("#cal") ? document.activeElement.dataset : null;
+  const sel = foco && (foco.a === "dia" ? `[data-f="${foco.f}"]` : foco.a === "hora" ? `[data-h="${foco.h}"]` : `[data-a="mes"][data-n="${foco.n}"]`);
+  c.innerHTML = calendarioH(P(CAL.pid));
+  if (sel) $(sel, c)?.focus();
+  const e = $("#elegido"); if (e) e.textContent = CAL.h ? `Elegiste ${fecha(CAL.f)}, ${hora(CAL.h)}.` : "Elige un día y una hora.";
+}
+const TABS = [["sobre","Sobre mí"],["form","Formación"],["res","Reseñas"],["ubi","Ubicación"]];
+function resenasH(p, orden) {
+  const l = resenasDe(p).sort((a, b) => orden === "best" ? b.s - a.s || b.d.localeCompare(a.d) : b.d.localeCompare(a.d));
+  return l.map(r => `<div class="resena">${autorH(r)}<div class="fila" style="margin-top:8px"><span class="valor">${ico("estrella")}${r.s}.0</span><span class="mut peq">${fecha(r.d)}</span><span class="chip">${ico("check")}Cita realizada</span></div><p style="margin:8px 0 0">${esc(r.t)}</p></div>`).join("");
+}
+function pPerfil(id) {
+  const p = P(id); elegirPro(p.id);
+  if (!CAL.f) { const n = proximo(p); if (n) { const t = ahoraPe(); CAL.f = n.f; CAL.mes = (+n.f.slice(0, 4) - t.getUTCFullYear()) * 12 + (+n.f.slice(5, 7) - 1 - t.getUTCMonth()); } }
+  const rs = resenasDe(p), sim = PSI.filter(x => x.id !== p.id && x.esp.some(e => p.esp.includes(e)))
+    .sort((a, b) => (b.l === p.l) - (a.l === p.l) || (b.tacna === p.tacna) - (a.tacna === p.tacna) || b.esp.filter(e => p.esp.includes(e)).length - a.esp.filter(e => p.esp.includes(e)).length).slice(0, 3);
+  return `<section class="suave perfil-cab"><div class="cont"><p><a class="enlace" href="#psicologos">${ico("izq")}Volver al directorio</a></p>
+  <div class="perfil-id"><div>${avatar(p, 96)}</div>
+   <div style="flex:1;min-width:240px">${verificado()}<h1>${p.nom}</h1>
+    <p style="margin-bottom:8px">${p.reg}. ${p.anios} ${p.anios === 1 ? "año" : "años"} de experiencia. Enfoque ${ENF[p.enf].toLowerCase()}.</p>
+    <div class="fila" style="margin-bottom:12px">${p.esp.map(i => `<span class="chip" style="background:var(--blanco)">${ESP[i]}</span>`).join("")}</div>
+    <div class="fila"><span>${valor(p)}</span><span class="fila">${ico("pin")}${lugarTxt(p)}</span><span class="fila">${ico("reloj")}50 minutos</span></div></div>
+   <div class="fila"><button class="btn am" data-a="ir" data-to="#reserva-panel">${ico("cal")}Ver horarios</button><button class="ibtn" data-a="fav" data-id="${p.id}" aria-pressed="${DB.fav.includes(p.id)}" aria-label="Favorito: ${p.nom}">${ico("corazon")}</button></div></div></div></section>
+ <div class="cont perfil"><div>
+  <div class="pestanas" role="tablist" aria-label="Información del profesional">${TABS.map(([k, t], i) => `<button role="tab" id="t-${k}" aria-controls="p-${k}" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-a="tab">${t}</button>`).join("")}</div>
+  <div role="tabpanel" id="p-sobre" aria-labelledby="t-sobre"><h2>Sobre mí</h2><p style="font-size:1.15rem">${p.desc}</p>
+    <h3>Cómo son las sesiones</h3><p>Duran 50 minutos, en formato ${modTxt(p).toLowerCase()}. En la primera se conversa sobre el motivo de consulta y se acuerdan objetivos.</p>
+    <h3>Idiomas</h3><p>${p.idiomas.join(", ")}</p></div>
+  <div role="tabpanel" id="p-form" aria-labelledby="t-form" hidden><h2>Formación y credenciales</h2>
+    <ul class="pila"><li><strong>Licenciatura en Psicología</strong>, ${UNI[p.uni]} (${p.egreso})</li>
+    ${p.posgrado ? `<li><strong>${POSG[p.enf]}</strong> (${p.egreso + 2})</li>` : "<li>Supervisión clínica mensual</li>"}</ul>
+    <div class="tarj plana"><p><strong>${p.reg}</strong> ${verificado()}</p>
+    <!-- ENLACE REAL: define URL_CPSP (arriba, en la configuración) con la consulta del Colegio de Psicólogos del Perú -->
+    <button class="btn b2 sm" data-a="colegio" data-id="${p.id}">${ico("escudo")}Cómo verificar la colegiatura</button></div></div>
+  <div role="tabpanel" id="p-res" aria-labelledby="t-res" hidden><h2>Reseñas</h2>
+    <div class="fila" style="gap:32px;align-items:center"><div><div class="precio-plan">${nota(p).toFixed(1)}</div><span class="mut">${rs.length} reseñas</span></div>
+    <div style="flex:1;min-width:200px">${[5,4,3,2,1].map(k => { const c = rs.filter(r => r.s === k).length; return `<div class="barra-v"><span style="width:1ch">${k}</span><i aria-hidden="true"><b style="width:${c / rs.length * 100}%"></b></i><span style="width:2ch">${c}</span></div>`; }).join("")}</div></div>
+    <div style="max-width:260px;margin-top:16px"><label for="orden-res">Ordenar reseñas</label><select id="orden-res" data-id="${p.id}">${opciones([["new","Más recientes"],["best","Mejor valoradas"]])}</select></div>
+    <div id="lista-res">${resenasH(p, "new")}</div></div>
+  <div role="tabpanel" id="p-ubi" aria-labelledby="t-ubi" hidden><h2>Ubicación</h2>${gmapH(p)}</div>
+ </div>
+ <aside id="reserva-panel" aria-label="Reserva"><div class="tarj"><div class="precio">${soles(total(p.base))}<small>por sesión</small></div><div id="cal">${calendarioH(p)}</div>
+   <p id="elegido" class="peq" aria-live="polite">Elige un día y una hora.</p>
+   <button class="btn full" data-a="reservar" data-id="${p.id}">Reservar cita</button>
+   <button class="btn b2 full" data-a="whatsapp" data-id="${p.id}" style="margin-top:8px">${ico("chat")}Consultar por WhatsApp de Psiconecta</button></div></aside></div>
+ <section class="sec suave"><div class="cont"><h2>Profesionales similares</h2><div class="rej r3">${sim.map(destacadoH).join("")}</div></div></section>`;
+}
+/* =====================================================================
+   15. RESERVA Y PAGO (rutas #reservar/ID/PASO)
+   ===================================================================== */
+const PASOS_R = ["Modalidad","Fecha y hora","Tus datos","Pago","Confirmación"];
+let BORR = null;   // borrador en memoria: el motivo y la tarjeta nunca se guardan
+function nuevoBorrador(pid) {
+  const p = P(pid); elegirPro(p.id);
+  BORR = {pid:p.id, mod:p.mod === "pv" ? "" : p.mod, datos:null, metodo:"tarjeta"};
+}
+function pasoPermitido(p, n) {
+  if (n > 1 && !BORR.mod) return 1;
+  if (n > 2 && !(CAL.h && libres(p, CAL.f).includes(CAL.h))) return 2;
+  if (n > 3 && !BORR.datos) return 3;
+  return n;
+}
+const progresoH = n => `<ol class="prog">${PASOS_R.map((t, i) => `<li class="${i + 1 < n ? "hecho" : ""}"${i + 1 === n ? ' aria-current="step"' : ""}>${i + 1}.<span> ${t}</span></li>`).join("")}</ol>`;
+function resumenH(p, mod, f, h) {
+  return `<aside class="tarj resumen" aria-label="Resumen de tu reserva"><div class="fila">${avatar(p, 64)}<div><strong>${p.nom}</strong><br><span class="peq mut">${ESP[p.esp[0]]}</span></div></div>
+  <dl><dt>Modalidad</dt><dd>${mod ? (mod === "p" ? "Presencial en " + p.lugar : "Videollamada") : "Por elegir"}</dd><dt>Fecha y hora</dt><dd>${h ? `${fecha(f)}, ${hora(h)}` : "Por elegir"}</dd><dt>Duración</dt><dd>50 minutos</dd></dl>
+  <table class="desglose" style="margin-top:12px"><tr><th>Total</th><th>${soles(total(p.base))}</th></tr></table></aside>`;
+}
+function qrH(semilla) {
+  let r = "", x = semilla;
+  const esq = (i, j) => (i < 7 && j < 7) || (i < 7 && j > 13) || (i > 13 && j < 7);
+  for (let i = 0; i < 21; i++) for (let j = 0; j < 21; j++) {
+    let on;
+    if (esq(i, j)) { const a = i % 14, b = j % 14; on = a === 0 || a === 6 || b === 0 || b === 6 || (a > 1 && a < 5 && b > 1 && b < 5); }
+    else { x = hash(x + "." + i + "." + j); on = x % 2 === 0; }
+    if (on) r += `<rect x="${j}" y="${i}" width="1" height="1"/>`;
+  }
+  return `<div class="qr"><svg viewBox="0 0 21 21" fill="#0C3B40" role="img" aria-label="Código QR de pago" style="width:100%;height:auto">${r}</svg></div>`;
+}
+function camposPago(p) {
+  if (BORR.metodo === "tarjeta") return campo("cn","Número de tarjeta","text","",'inputmode="numeric" autocomplete="off" maxlength="19" placeholder="4111 1111 1111 1111"') + campo("ct","Nombre del titular","text","",'autocomplete="off"') +
+    `<div class="rej r2">${campo("cv","Vence (MM/AA)","text","",'maxlength="5" placeholder="MM/AA" autocomplete="off"')}${campo("cc","CVV","password","",'inputmode="numeric" maxlength="4" autocomplete="off"')}</div>`;
+  const m = BORR.metodo === "yape" ? "Yape" : "Plin";
+  return qrH(p.id + m) + `<p style="text-align:center;margin-inline:auto">QR de ${m} por <strong>${soles(total(p.base))}</strong></p>` + campo("op","Número de operación (6 a 8 dígitos)","text","",'inputmode="numeric" maxlength="8" autocomplete="off"');
+}
+function pReserva(pid, n) {
+  const p = P(pid); let c = "";
+  const atras = n > 1 ? `<a class="btn b2" href="#reservar/${p.id}/${n - 1}">Volver</a>` : `<a class="btn b2" href="#psicologo/${p.id}">Volver al perfil</a>`;
+  const acciones = txt => `<div class="fila entre" style="margin-top:24px">${atras}<button class="btn">${txt}</button></div>`;
+  if (n === 1) c = `<h2>¿Cómo quieres atenderte?</h2><fieldset id="mod" aria-describedby="mod-e"><legend class="sr">Modalidad</legend><div class="opciones">
+    ${[...p.mod].map(m => `<label class="opcion"><input type="radio" name="mod" value="${m}"${BORR.mod === m ? " checked" : ""}>${ico(m === "p" ? "pin" : "video")}<span><strong>${m === "p" ? "Presencial" : "Virtual"}</strong><br><span class="peq mut">${m === "p" ? p.lugar : "Por videollamada"}</span></span></label>`).join("")}</div></fieldset><span class="error" id="mod-e"></span>${acciones("Continuar")}`;
+  if (n === 2) c = `<h2>Elige fecha y hora</h2><div id="cal">${calendarioH(p)}</div><p id="elegido" aria-live="polite" class="peq"></p><span class="error" id="hora-e"></span>${acciones("Continuar")}`;
+  if (n === 3) { const d = BORR.datos || {nom:DB.user?.nombre || "", em:DB.user?.email || "", cel:""};
+    c = `<h2>Tus datos</h2>${campo("nom","Nombre completo","text",d.nom,'autocomplete="name"')}${campo("em","Correo electrónico","email",d.em,'autocomplete="email"')}${campo("cel","Celular (9 dígitos)","tel",d.cel,'inputmode="numeric" maxlength="9" autocomplete="tel-national"')}
+    ${area("motivo","Motivo de consulta (opcional)",'maxlength="500"')}<p class="peq mut">El motivo es un dato sensible: no se almacena.</p>
+    <label class="ck"><input type="checkbox" id="acepto" aria-describedby="acepto-e"${BORR.datos ? " checked" : ""}><span>Autorizo el tratamiento de mis datos para gestionar la cita, según la <a href="#legal/privacidad">política de privacidad</a>.</span></label><span class="error" id="acepto-e"></span>${acciones("Continuar al pago")}`; }
+  if (n === 4) c = `<h2>Pago</h2><p class="mut">Aquí no se realiza ningún cobro; no ingreses una tarjeta real.</p><fieldset><legend>Método de pago</legend><div class="opciones">${[["tarjeta","Tarjeta"],["yape","Yape"],["plin","Plin"]].map(([v, t]) => `<label class="opcion"><input type="radio" name="metodo" value="${v}"${BORR.metodo === v ? " checked" : ""}>${t}</label>`).join("")}</div></fieldset><div id="pago">${camposPago(p)}</div>${acciones("Pagar " + soles(total(p.base)))}`;
+  return `<div class="cont sec" style="padding-top:32px"><h1 style="font-size:2rem">Reservar cita</h1>${progresoH(n)}<div class="reserva"><form class="tarj" id="f-reserva" data-n="${n}" novalidate>${c}</form>${resumenH(p, BORR.mod, CAL.f, CAL.h)}</div></div>`;
+}
+function enviarReserva(n) {
+  const p = P(BORR.pid);
+  if (n === 1) {
+    if (!BORR.mod) return validar([["mod","Elige una modalidad para continuar."]]);
+  } else if (n === 2) {
+    if (!(CAL.h && libres(p, CAL.f).includes(CAL.h))) return error("hora","Elige un día resaltado y luego una hora.");
+  } else if (n === 3) {
+    const d = {nom:val("nom"), em:val("em"), cel:val("cel")};
+    if (!validar([["nom", d.nom.length < 3 ? "Escribe tu nombre y apellido." : ""], ["em", esCorreo(d.em) ? "" : "Escribe un correo como nombre@dominio.com."], ["cel", /^9\d{8}$/.test(d.cel) ? "" : "El celular tiene 9 dígitos y empieza con 9."], ["acepto", $("#acepto").checked ? "" : "Marca la autorización para continuar."]])) return;
+    BORR.datos = d;
+  } else {
+    let ok;
+    if (BORR.metodo === "tarjeta") {
+      const v = val("cv"), m = /^(0[1-9]|1[0-2])\/(\d{2})$/.exec(v), vigente = m && `20${m[2]}-${m[1]}` >= hoy().slice(0, 7);
+      ok = validar([["cn", /^\d{16}$/.test(val("cn").replace(/\s/g, "")) ? "" : "El número debe tener 16 dígitos."], ["ct", val("ct").length < 3 ? "Escribe el nombre del titular." : ""], ["cv", vigente ? "" : "Usa MM/AA con una fecha vigente."], ["cc", /^\d{3,4}$/.test(val("cc")) ? "" : "El CVV tiene 3 o 4 dígitos."]]);
+    } else ok = validar([["op", /^\d{6,8}$/.test(val("op")) ? "" : "Escribe de 6 a 8 dígitos."]]);
+    if (!ok) return;
+    return confirmar(p);
+  }
+  location.hash = `reservar/${p.id}/${n + 1}`;
+}
+function confirmar(p) {
+  if (!libres(p, CAL.f).includes(CAL.h)) { toast("Ese horario acaba de ocuparse. Elige otro."); location.hash = `reservar/${p.id}/2`; return; }
+  DB.seq++;
+  const k = {code:`PC-${hoy().slice(0, 4)}-${String(1000 + DB.seq).padStart(4, "0")}`, pid:p.id, f:CAL.f, h:CAL.h, mod:BORR.mod, nom:BORR.datos.nom, em:BORR.datos.em, metodo:BORR.metodo,
+    base:p.base, fee:comision(p.base), total:total(p.base), st:"Confirmada", calificada:false, creada:hoy()};
+  DB.bk.push(k);
+  if (DB.stats.pend) { DB.stats.conv++; DB.stats.pend = false; }
+  guardar(); BORR = {done:k.code, pid:p.id}; Object.assign(CAL, {f:"", h:null});
+  toast("Pago aprobado. Cita confirmada.");
+  location.replace("#confirmacion/" + k.code);
+}
+const enlaceVideo = c => "https://meet.psiconecta.example/" + c.toLowerCase();
+function pConfirmacion(code) {
+  const k = DB.bk.find(b => b.code === code); if (!k) return p404();
+  const p = P(k.pid);
+  return `<div class="cont sec" style="padding-top:32px">${progresoH(5)}<div class="reserva"><div class="tarj boleto" id="comprobante">
+  <h1 style="font-size:2rem">Tu cita está ${k.st === "Cancelada" ? "cancelada" : "confirmada"}</h1>${curvaH()}
+  <p>Código de reserva</p><p><span class="codigo">${k.code}</span></p>
+  <div class="tabla"><table class="desglose"><tr><td>Paciente</td><td>${esc(k.nom)}</td></tr><tr><td>Profesional</td><td>${p.nom}, ${p.reg}</td></tr><tr><td>Fecha y hora (Perú)</td><td>${fecha(k.f)}, ${hora(k.h)}</td></tr><tr><td>Modalidad</td><td>${k.mod === "p" ? "Presencial en " + lugarTxt(p) : "Videollamada"}</td></tr>
+  <tr><th>Total pagado</th><th>${soles(k.total)}</th></tr></table></div>
+  <p class="peq mut" style="margin-top:12px">Comprobante sin valor tributario. Emitido el ${fecha(k.creada)}.</p>
+  <div class="no-print">${k.mod === "v" ? `<h3>Tu videollamada</h3><p class="url peq">${enlaceVideo(k.code)}</p><button class="btn b2 sm" data-a="sala" data-c="${k.code}">${ico("video")}Entrar a la videollamada</button>` : `<h3>Cómo encontrarlo</h3>${gmapH(p)}`}
+  <div class="fila" style="margin-top:24px"><button class="btn" data-a="ics" data-c="${k.code}">${ico("cal")}Descargar .ics</button><button class="btn b2" data-a="imprimir">Imprimir comprobante</button><a class="btn b2" href="#mis-citas">Ver mis citas</a></div></div></div>
+  <aside class="tarj plana calido"><h3>Antes de tu cita</h3><ul><li>Anota qué te gustaría conversar.</li><li>Si es virtual, prueba tu cámara y busca un lugar privado.</li><li>Puedes reprogramar o cancelar sin costo hasta 24 horas antes.</li></ul></aside></div></div>`;
+}
+function descargarIcs(code) {
+  const k = DB.bk.find(b => b.code === code), p = P(k.pid);
+  const ini = new Date(Date.parse(`${k.f}T${String(k.h).padStart(2, "0")}:00:00-05:00`));
+  const z = d => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
+  const t = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Psiconecta//ES","BEGIN:VEVENT",`UID:${k.code}@psiconecta`,`DTSTAMP:${z(new Date())}`,`DTSTART:${z(ini)}`,`DTEND:${z(new Date(+ini + 50 * 6e4))}`,`SUMMARY:Cita con ${p.nom} (${k.code})`,`LOCATION:${k.mod === "p" ? lugarTxt(p).replace(/,/g, "\\,") : enlaceVideo(k.code)}`,"DESCRIPTION:Cita de Psiconecta","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"), u = URL.createObjectURL(new Blob([t], {type:"text/calendar"}));
+  a.href = u; a.download = k.code + ".ics"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000);
+  toast("Archivo de calendario descargado.");
+}
+
+/* =====================================================================
+   16. MIS CITAS Y REPROGRAMACIÓN
+   ===================================================================== */
+let tabCitas = "Confirmada";
+const TABS_C = [["Confirmada","Próximas"],["Completada","Terminadas"],["Cancelada","Canceladas"]];
+function citaH(k) {
+  const p = P(k.pid), h = horasHasta(k.f, k.h);
+  let acc = "";
+  if (k.st === "Confirmada") acc = `${h >= 24 ? `<a class="btn b2 sm" href="#reprogramar/${k.code}">Reprogramar</a>` : `<span class="peq mut">Falta menos de 24 h: ya no se puede reprogramar.</span>`}<button class="btn b2 sm" data-a="cancelar" data-c="${k.code}">Cancelar</button><button class="btn am sm" data-a="terminar" data-c="${k.code}">Marcar como terminada</button>`;
+  if (k.st === "Completada") acc = k.calificada ? `<span class="chip">${ico("check")}Reseña publicada</span>` : `<button class="btn sm" data-a="calificar" data-c="${k.code}">Calificar</button>`;
+  if (k.st === "Cancelada") acc = `<span class="peq mut">${k.reembolso ? "Cancelada con devolución." : "Cancelada sin devolución."}</span><button class="btn b2 sm" data-a="reservar" data-id="${p.id}">Reservar de nuevo</button>`;
+  return `<article class="tarj boleto"><div class="fila entre"><div class="fila">${avatar(p, 64)}<div><h3 style="margin:0">${p.nom}</h3><span class="peq mut">Código ${k.code}</span></div></div><span class="estado ${k.st === "Confirmada" ? "ok" : k.st === "Completada" ? "fin" : "no"}">${k.st}</span></div>
+  <p style="margin:16px 0"><strong>${fecha(k.f)}, ${hora(k.h)}</strong><br>${k.mod === "p" ? "Presencial en " + lugarTxt(p) : "Videollamada"}. ${soles(k.total)}</p>
+  <div class="fila">${acc}<a class="enlace" href="#confirmacion/${k.code}">Ver comprobante</a></div></article>`;
+}
+function pCitas() {
+  const l = DB.bk.filter(k => k.st === tabCitas).sort((a, b) => (a.f + String(a.h).padStart(2, "0")).localeCompare(b.f + String(b.h).padStart(2, "0")));
+  const sig = DB.bk.filter(k => k.st === "Confirmada").sort((a, b) => horasHasta(a.f, a.h) - horasHasta(b.f, b.h))[0];
+  return `<section class="calido sec" style="padding-block:40px"><div class="cont"><h1>Mis citas</h1><p style="margin:0">${sig ? `Tu siguiente cita: <strong>${cuando(sig.f, sig.h)}</strong> con ${P(sig.pid).nom}.` : "No tienes citas próximas."}</p></div></section>
+  <div class="cont sec" style="padding-top:24px"><div class="pestanas" role="tablist" aria-label="Estado de las citas">${TABS_C.map(([v, t]) => `<button role="tab" id="tc-${v}" aria-controls="panel-citas" aria-selected="${v === tabCitas}" tabindex="${v === tabCitas ? 0 : -1}" data-a="tab-citas" data-v="${v}">${t} (${DB.bk.filter(k => k.st === v).length})</button>`).join("")}</div>
+  <div id="panel-citas" role="tabpanel" aria-labelledby="tc-${tabCitas}" class="rej r2">${l.length ? l.map(citaH).join("") : `<div class="tarj vacio" style="grid-column:1/-1">${ovalos()}<h3>No hay citas en esta pestaña</h3><p class="mut">Cuando reserves, aparecerán aquí con su código y acciones.</p><a class="btn" href="#psicologos">Buscar psicólogos</a></div>`}</div></div>`;
+}
+function pReprogramar(code) {
+  const k = DB.bk.find(b => b.code === code && b.st === "Confirmada");
+  if (!k || horasHasta(k.f, k.h) < 24) return `<div class="cont sec vacio">${ovalos()}<h1>Esta cita no se puede reprogramar</h1><p>Solo las citas confirmadas con más de 24 horas de anticipación.</p><a class="btn" href="#mis-citas">Volver a mis citas</a></div>`;
+  const p = P(k.pid); elegirPro(p.id);
+  return `<div class="cont sec" style="padding-top:32px"><h1 style="font-size:2rem">Reprogramar ${k.code}</h1><p class="mut">Horario actual: ${fecha(k.f)}, ${hora(k.h)}. El pago se mantiene.</p>
+  <div class="reserva"><form class="tarj" id="f-repro" data-c="${k.code}"><div id="cal">${calendarioH(p)}</div><p id="elegido" aria-live="polite" class="peq">Elige un día y una hora.</p><span class="error" id="hora-e"></span><div class="fila entre"><a class="btn b2" href="#mis-citas">Volver</a><button class="btn">Confirmar nuevo horario</button></div></form>${resumenH(p, k.mod, k.f, k.h)}</div></div>`;
+}
+function modalCancelar(code) {
+  const k = DB.bk.find(b => b.code === code), libre = horasHasta(k.f, k.h) >= 24;
+  modal("¿Cancelar esta cita?", `<p>${fecha(k.f)}, ${hora(k.h)} con ${P(k.pid).nom}.</p><p><strong>${libre ? `Faltan más de 24 horas: se devuelven ${soles(k.total)}.` : "Faltan menos de 24 horas: el pago no se devuelve."}</strong></p><div class="fila"><button class="btn" data-a="cancelar-ok" data-c="${code}">Sí, cancelar la cita</button><button class="btn b2" data-a="cerrar">Conservar la cita</button></div>`);
+}
+function modalCalificar(code) {
+  modal("Califica tu cita", `<form id="f-calificar" data-c="${code}" novalidate><fieldset id="punt" aria-describedby="punt-e"><legend>Valoración</legend><div class="opciones">${[5,4,3,2,1].map(n => `<label class="opcion"><input type="radio" name="punt" value="${n}">${n} ${n === 1 ? "estrella" : "estrellas"}</label>`).join("")}</div></fieldset><span class="error" id="punt-e"></span>
+  ${area("coment","Comentario",'maxlength="400"')}<label class="ck"><input type="checkbox" id="publico" aria-describedby="publico-e"><span>Autorizo publicar mi reseña con mi nombre, la inicial de mi apellido y una imagen de perfil.</span></label><span class="error" id="publico-e"></span>
+  <p class="peq mut">No incluyas datos personales ni detalles de salud que no quieras hacer públicos.</p><button class="btn">Publicar reseña</button></form>`);
+}
+/* =====================================================================
+   17. CÓMO FUNCIONA
+   ===================================================================== */
+let recorrido = "paciente";
+const RECORRIDO = {
+  paciente:PASOS,
+  psicologo:[["Envía tu solicitud","Completa tus datos, especialidades, tarifa y documentos."],["Verificamos tu colegiatura","Revisamos el número antes de publicar el perfil."],["Publica tu agenda","Marcas tus franjas semanales; solo esas se pueden reservar."],["Atiende y cobra","Recibes tu tarifa completa cuando la cita termina."]]
+};
+function pComo() {
+  return `<section class="cab-foto oscuro">${foto(IMG.como, "Fotografía de ambiente sobre una sesión de acompañamiento")}<div class="cont"><h1>De la duda a la cita, sin vueltas</h1><p>Así funciona Psiconecta para quien busca ayuda y para quien la brinda.</p></div>${onda()}</section>
+  <section class="sec"><div class="cont duo" style="align-items:start"><div><div class="seg" role="group" aria-label="Elegir recorrido">${[["paciente","Soy paciente"],["psicologo","Soy psicólogo"]].map(([v, t]) => `<button data-a="recorrido" data-v="${v}" aria-pressed="${recorrido === v}">${t}</button>`).join("")}</div>
+  <div style="margin-top:32px" id="linea">${pasosH(RECORRIDO[recorrido])}</div></div>
+  <div class="pila"><div class="tarj">${ico("escudo")}<h3>Verificación de colegiatura</h3><p class="mut">Cada profesional en Perú declara su número del Colegio de Psicólogos; los de Chile, su registro.</p></div>
+  <div class="tarj">${ico("check")}<h3>Pagos</h3><p class="mut">Tarjeta, Yape o Plin. Pagas el precio que ves en el perfil, sin cargos adicionales.</p></div>
+  <div class="tarj">${ico("cal")}<h3>Cancelación y cambios</h3><p class="mut">Sin costo hasta 24 horas antes. Después, el pago no se devuelve y el horario no se puede mover.</p><a href="#legal/cancelaciones">Leer la política</a></div></div></div></section>
+  <section class="sec suave"><div class="cont legal"><h2>Preguntas frecuentes</h2>${faqH(FAQ)}</div></section>`;
+}
+
+/* =====================================================================
+   18. PARA PSICÓLOGOS Y PANEL DEMO
+   ===================================================================== */
+function pPara() {
+  return `<section class="partida oscuro">${foto(IMG.psic, "Fotografía de ambiente para profesionales de psicología")}<div>
+  <svg class="logo-pie" style="width:220px;height:62px" viewBox="0 0 1870 515" role="img" aria-label="Psiconecta"><use href="#logo"/></svg>
+  <h1 style="margin-top:24px">Tu consulta, visible y con la agenda en orden</h1><p>Para psicólogos independientes y centros psicológicos de Tacna y atención virtual.</p>
+  <div class="fila"><button class="btn am" data-a="ir" data-to="#registro">Solicitar registro</button><a class="btn b2" href="#panel">Ver el panel</a></div></div></section>
+  <section class="sec"><div class="cont"><h2>Lo que ganas</h2><ul class="porque">${[["buscar","Te encuentran","Apareces al filtrar por especialidad, distrito y horario."],["cal","Agenda sin mensajes cruzados","Cada reserva bloquea la franja para todos."],["check","Recibes tu tarifa completa","Cobras el monto que definiste para tu sesión."],["estrella","Reputación verificable","Solo califican quienes terminaron una cita contigo."]].map(([i, t, d]) => `<li>${ico(i)}<h3>${t}</h3><p class="mut">${d}</p></li>`).join("")}</ul></div></section>
+  <section class="sec calido"><div class="cont rej r2">
+    <div class="tarj"><h2>Plan profesional</h2><p><span class="precio-plan">${soles(PLAN_PSI)}</span> al mes</p><ul><li>Perfil verificado en el directorio</li><li>Agenda semanal y reservas en línea</li><li>Panel con ingresos e historial</li></ul><button class="btn" data-a="plan">Activar plan</button></div>
+    <div class="tarj oscuro"><h2>Alianza para centros</h2><p><span class="precio-plan">${soles(PLAN_CENTRO)}</span> al mes</p><ul><li>Perfil del centro y de su equipo</li><li>Convenios con universidades</li><li>Contacto directo con el equipo de Psiconecta</li></ul><a class="btn am" href="#contacto" data-asunto="Alianza para centros">Solicitar alianza</a></div></div></section>
+  <section class="sec" id="registro"><div class="cont" style="max-width:760px"><h2>Solicita tu registro</h2><p class="mut">Verificaremos tu colegiatura antes de publicar. Nada se envía fuera de tu navegador.</p>
+  <form class="tarj" id="f-registro" novalidate>
+    <div class="rej r2">${campo("rn","Nombre completo","text","",'autocomplete="name"')}${campo("rm","Correo electrónico","email","",'autocomplete="email"')}</div>
+    <fieldset id="resp" aria-describedby="resp-e"><legend>Especialidades (2 o 3)</legend><div class="opciones">${ESP.map((e, i) => `<label class="opcion"><input type="checkbox" name="resp" value="${i}">${e}</label>`).join("")}</div></fieldset><span class="error" id="resp-e"></span>
+    <div class="rej r2">${campo("rc","Número de colegiatura (4 a 6 dígitos)","text","",'inputmode="numeric" maxlength="6"')}${campo("rt","Tarifa por sesión (S/ 60 a 150)","number","",'min="60" max="150"')}
+    ${sel("rl","Distrito o ciudad",[["","Selecciona"], ...LUG.map(l => [l[0], l[0]])])}${sel("rmo","Modalidad",[["","Selecciona"],["Presencial y virtual","Presencial y virtual"],["Presencial","Presencial"],["Virtual","Virtual"]])}</div>
+    ${area("rd","Descripción breve (mínimo 40 caracteres)")}${campo("rf","Constancia de habilitación (PDF o imagen)","file","",'accept=".pdf,image/*"')}
+    <label class="ck"><input type="checkbox" id="rok" aria-describedby="rok-e"><span>Acepto los <a href="#legal/terminos">términos</a> y la <a href="#legal/privacidad">política de privacidad</a>.</span></label><span class="error" id="rok-e"></span>
+    <button class="btn" style="margin-top:16px">Enviar solicitud</button></form></div></section>`;
+}
+let panelPid = 1, panelTab = "agenda";
+const PANEL_T = [["agenda","Agenda"],["reservas","Reservas"],["ingresos","Ingresos"],["historial","Historial"],["disp","Disponibilidad"]];
+function barrasSvg(datos, titulo) {
+  const max = Math.max(1, ...datos.map(d => d[1])), w = 100 * datos.length;
+  return `<svg class="graf" viewBox="0 0 ${Math.max(w, 400)} 220" role="img" aria-label="${titulo}: ${datos.map(d => `${d[0]} ${soles(d[1])}`).join(", ")}">
+  ${datos.map((d, i) => { const h = d[1] / max * 150, x = i * 100 + 20; return `<rect x="${x}" y="${180 - h}" width="60" height="${Math.max(h, 2)}" rx="10" fill="#0A737A"/><text x="${x + 30}" y="${170 - h}" text-anchor="middle">${soles(d[1])}</text><text x="${x + 30}" y="202" text-anchor="middle">${d[0]}</text>`; }).join("")}</svg>`;
+}
+function panelCuerpo() {
+  const p = P(panelPid), mias = DB.bk.filter(k => k.pid === p.id), act = mias.filter(k => k.st === "Confirmada"), fin = mias.filter(k => k.st === "Completada");
+  const tabla = (l, vacio) => l.length ? `<div class="tabla"><table><tr><th>Fecha</th><th>Paciente</th><th>Modalidad</th><th>Tu tarifa</th><th>Estado</th></tr>${l.map(k => `<tr><td>${fecha(k.f)}, ${hora(k.h)}</td><td>${esc(k.nom)}</td><td>${k.mod === "p" ? "Presencial" : "Virtual"}</td><td>${soles(k.base)}</td><td>${k.st}</td></tr>`).join("")}</table></div>` : `<p class="mut">${vacio}</p>`;
+  if (panelTab === "agenda") return `<h3>Próximos 7 días</h3><div class="agenda">${Array.from({length:7}, (_, i) => { const f = sumar(i), hs = horarioDe(p)[diaSem(f)] || [];
+    return `<div><strong>${DIAS[diaSem(f)]}</strong><br><span style="background:none;padding:0;margin:0" class="peq mut">${fecha(f)}</span>${hs.length ? hs.map(h => { const r = reservaEn(p, f, h); return `<span class="${r ? "rs" : ocupadoDemo(p, f, h) ? "oc" : ""}">${hora(h)} ${r ? "Reservado" : ocupadoDemo(p, f, h) ? "Ocupado" : "Libre"}</span>`; }).join("") : "<span class='oc'>Sin atención</span>"}</div>`; }).join("")}</div>`;
+  if (panelTab === "reservas") return `<h3>Reservas recibidas</h3>${tabla(act, `Aún no hay reservas. Haz una prueba desde el perfil de ${p.nom}.`)}<p><a href="#psicologo/${p.id}">Ver perfil público</a></p>`;
+  if (panelTab === "historial") return `<h3>Citas terminadas y canceladas</h3>${tabla(mias.filter(k => k.st !== "Confirmada"), "Todavía no hay historial.")}`;
+  if (panelTab === "ingresos") {
+    const cobrado = fin.reduce((a, k) => a + k.base, 0), pend = act.reduce((a, k) => a + k.base, 0), t = ahoraPe();
+    const meses = [-2,-1,0,1,2].map(d => { const m = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + d, 1)), pre = isoDe(m).slice(0, 7); return [MESES[m.getUTCMonth()].slice(0, 3), mias.filter(k => k.st !== "Cancelada" && k.f.startsWith(pre)).reduce((a, k) => a + k.base, 0)]; });
+    return `<div class="rej r3"><div class="kpi"><strong>${soles(cobrado)}</strong>cobrado</div><div class="kpi"><strong>${soles(pend)}</strong>por liberar</div><div class="kpi"><strong>${soles(PLAN_PSI)}</strong>suscripción mensual</div></div><h3 style="margin-top:24px">Tu tarifa por mes de atención</h3><div class="tabla">${barrasSvg(meses, "Ingresos por mes")}</div><p class="peq mut">Solo reservas hechas en este navegador.</p>`;
+  }
+  const h = horarioDe(p);
+  return `<h3>Disponibilidad semanal</h3><p class="mut">Lo que marques cambia el calendario público de inmediato.</p><div class="tabla"><table><tr><th></th>${DIAS.map(d => `<th><abbr title="${d}">${d.slice(0, 3)}</abbr></th>`).join("")}</tr>
+  ${HORAS.map(hr => `<tr><th scope="row" style="white-space:nowrap">${hora(hr)}</th>${DIAS.map((d, i) => `<td><label class="ck" style="min-width:44px;justify-content:center"><input type="checkbox" data-disp="${i}" data-h="${hr}" aria-label="${d} ${hora(hr)}"${(h[i] || []).includes(hr) ? " checked" : ""}></label></td>`).join("")}</tr>`).join("")}</table></div>`;
+}
+function pPanel() {
+  const p = P(panelPid);
+  return `<section class="suave sec" style="padding-block:32px"><div class="cont fila entre"><div class="fila">${avatar(p, 72)}<div><h1 style="font-size:2rem;margin:0">Panel profesional</h1></div></div>
+  <div style="min-width:min(100%,300px)"><label for="panel-pid">Ver el panel de</label><select id="panel-pid">${opciones(PSI.map(x => [x.id, x.nom]), panelPid)}</select></div></div></section>
+  <div class="cont sec" style="padding-top:24px"><div class="rej r4" style="margin-bottom:24px"><div class="kpi"><strong>${DB.bk.filter(k => k.pid === p.id && k.st === "Confirmada").length}</strong>citas próximas</div><div class="kpi"><strong>${DB.bk.filter(k => k.pid === p.id && k.st === "Completada").length}</strong>citas terminadas</div><div class="kpi"><strong>${nota(p).toFixed(1)}</strong>valoración media</div><div class="kpi"><strong>${resenasDe(p).length}</strong>reseñas</div></div>
+  <div class="pestanas" role="tablist" aria-label="Secciones del panel">${PANEL_T.map(([v, t]) => `<button role="tab" id="pt-${v}" aria-controls="panel-c" aria-selected="${v === panelTab}" tabindex="${v === panelTab ? 0 : -1}" data-a="tab-panel" data-v="${v}">${t}</button>`).join("")}</div>
+  <div id="panel-c" role="tabpanel" aria-labelledby="pt-${panelTab}">${panelCuerpo()}</div>
+  <h3 style="margin-top:32px">Solicitudes de registro enviadas</h3>${DB.reqs.length ? DB.reqs.map(r => `<p>${esc(r.n)}, ${esc(r.l)} <span class="estado fin">En revisión</span></p>`).join("") : `<p class="mut">Ninguna todavía. <a href="#para-psicologos">Envía una solicitud</a>.</p>`}</div>`;
+}
+
+/* =====================================================================
+   20. NOSOTROS Y CONTACTO
+   ===================================================================== */
+const EQUIPO = ["Micaela Portugal Saravia","Johao Pereyra Espinoza","Angelina Catacora Solorzano","Andrea del Pilar Mamani Arrtia","Erick Alonso Marquina Larico","Luis Jesús Huanacuni Chino"];
+let asunto = "Consulta general";
+function pNosotros() {
+  return `<section class="cab-nos"><div class="cont"><h1>Que pedir ayuda no empiece con una búsqueda a ciegas</h1><p>Psiconecta nace en Tacna para que encontrar atención psicológica confiable sea claro: quién atiende, cuánto cuesta y cuándo hay sitio.</p>
+  <div class="collage">${foto(IMG.nos1, "Fotografía de ambiente sobre bienestar")}${foto(IMG.nos2, "Fotografía de ambiente sobre una conversación")}${foto(IMG.nos3, "Fotografía de ambiente sobre acompañamiento")}</div></div></section>
+  <section class="sec"><div class="cont duo"><div style="text-align:center"><svg viewBox="0 0 450 515" style="width:min(280px,70%);height:auto;color:var(--turquesa)" role="img" aria-label="Símbolo de Psiconecta: una cabeza sobre dos óvalos entrelazados"><use href="#marca"/></svg></div>
+  <div><h2>El nombre y el logo</h2><p><strong>Psiconecta</strong> une “psico”, de psicología, con “conecta”: el trabajo de la plataforma es acercar a dos personas.</p><p>El <strong>círculo</strong> es la persona que busca. Los <strong>dos óvalos entrelazados</strong> son el encuentro entre paciente y psicólogo. La <strong>curva</strong> bajo el nombre es el apoyo que sostiene ese vínculo, y acompaña el lema “Conecta con tu bienestar.”</p><h3>Propósito</h3><p>Facilitar el acceso a atención psicológica confiable, eligiendo según necesidad, presupuesto, ubicación y disponibilidad.</p></div></div></section>
+  <section class="sec suave"><div class="cont"><h2>Equipo fundador</h2><ul class="equipo">${EQUIPO.map(n => { const w = n.split(" "); return `<li><span class="mono" aria-hidden="true">${w[0][0]}${w[w.length - 2][0]}</span>${n}</li>`; }).join("")}</ul></div></section>
+  <section class="sec" id="contacto"><div class="cont duo" style="align-items:start"><div><h2>Escríbenos</h2><p class="mut">Para dudas, convenios con universidades o alianzas con centros.</p><button class="btn b2" data-a="whatsapp">${ico("chat")}WhatsApp de Psiconecta</button></div>
+  <form class="tarj" id="f-contacto" novalidate>${campo("cno","Nombre","text","",'autocomplete="name"')}${campo("cem","Correo electrónico","email","",'autocomplete="email"')}${sel("cas","Asunto",["Consulta general","Alianza para centros","Convenio universitario","Problema con una cita"].map(x => [x, x]), asunto)}${area("cme","Mensaje")}<button class="btn">Enviar mensaje</button></form></div></section>`;
+}
+
+/* =====================================================================
+   21. LEGALES
+   ===================================================================== */
+const LEGAL = {
+ terminos:["Términos de uso",[["Qué es Psiconecta","Una plataforma que conecta personas con psicólogos colegiados y gestiona la reserva y el pago. No presta terapia ni atiende emergencias."],["Responsabilidad profesional","Cada psicólogo atiende de forma independiente y responde por el servicio que brinda."],["Cuentas y reservas","Debes ser mayor de 18 años y dar datos veraces. Una reserva se confirma cuando el pago es aprobado."],["Reseñas","Solo se publican tras una cita terminada y con autorización. Se retiran las que contengan ofensas o datos de terceros."],["Pagos","El precio publicado en cada perfil es el total a pagar por la sesión."]]],
+ privacidad:["Política de privacidad",[["Marco legal","El tratamiento de datos se rige por la Ley N.º 29733, Ley de Protección de Datos Personales del Perú, y su reglamento."],["Datos sensibles","La información sobre salud, incluido el motivo de consulta, es un dato sensible. Requiere tu consentimiento expreso y solo debe verla el profesional que elijas."],["Para qué usamos tus datos","Gestionar la cita, enviar la confirmación y atender reclamos. No se venden ni se usan para publicidad sin tu consentimiento."],["Tus derechos","Puedes solicitar acceso, rectificación, cancelación y oposición (derechos ARCO) desde el formulario de contacto."],["Almacenamiento","Los datos quedan en tu navegador. No se guardan tarjetas, contraseñas ni el motivo de consulta. Puedes borrar todo con Restablecer datos."]]],
+ cancelaciones:["Cancelaciones y reprogramaciones",[["Con 24 horas o más","Puedes cancelar o reprogramar sin costo. Si cancelas, se devuelve el total pagado."],["Con menos de 24 horas","El pago no se devuelve y la cita no se puede reprogramar."],["Si el profesional cancela","Puedes elegir un nuevo horario o recibir la devolución completa."],["Cómo hacerlo","Entra a Mis citas y elige Cancelar o Reprogramar."]]],
+ reclamaciones:["Libro de Reclamaciones virtual",[["Cómo registrar","Completa el formulario indicando si es un reclamo o una queja, con el detalle y lo que pides."]]]
+};
+function pLegal(k) {
+  const [t, sec] = LEGAL[k];
+  return `<div class="cont sec legal" style="margin-left:auto"><h1>${t}</h1>${curvaH()}<nav class="pestanas" aria-label="Documentos legales">${Object.entries(LEGAL).map(([x, v]) => `<a href="#legal/${x}"${x === k ? ' aria-current="page"' : ""}>${({terminos:"Términos", privacidad:"Privacidad", cancelaciones:"Cancelaciones", reclamaciones:"Reclamaciones"})[x]}</a>`).join("")}</nav>
+  ${sec.map(([h, p]) => `<h3 style="margin-top:32px">${h}</h3><p>${p}</p>`).join("")}
+  ${k === "reclamaciones" ? `<form class="tarj" id="f-reclamo" novalidate><div class="rej r2">${campo("ln","Nombre completo")}${campo("ld","DNI o carné de extranjería","text","",'inputmode="numeric" maxlength="12"')}</div>${campo("le","Correo electrónico","email")}${sel("lt","Tipo",[["","Selecciona"],["Reclamo","Reclamo (sobre el servicio)"],["Queja","Queja (sobre la atención)"]])}${campo("lc","Código de cita (opcional)")}${area("lx","Detalle y pedido (mínimo 20 caracteres)")}<button class="btn">Registrar</button></form>` : ""}</div>`;
+}
+
+/* =====================================================================
+   22. ACCESO Y 404
+   ===================================================================== */
+let modoAcceso = "entrar";
+function pAcceso() {
+  const u = DB.user;
+  if (u) return `<div class="cont sec vacio">${ovalos()}<h1>Hola, ${esc(u.nombre)}</h1><p>Sesión iniciada como ${u.rol === "psicologo" ? "psicólogo" : "paciente"} con ${esc(u.email)}.</p><div class="fila" style="justify-content:center"><a class="btn" href="#${u.rol === "psicologo" ? "panel" : "mis-citas"}">${u.rol === "psicologo" ? "Ir a mi panel" : "Ver mis citas"}</a><button class="btn b2" data-a="salir">Cerrar sesión</button></div></div>`;
+  const nuevo = modoAcceso === "crear";
+  return `<div class="cont sec" style="max-width:560px"><h1>${nuevo ? "Crea tu cuenta" : "Inicia sesión"}</h1><div class="seg" role="group" aria-label="Acción"><button data-a="modo" data-v="entrar" aria-pressed="${!nuevo}">Ya tengo cuenta</button><button data-a="modo" data-v="crear" aria-pressed="${nuevo}">Soy nuevo</button></div>
+  <form class="tarj" id="f-acceso" novalidate style="margin-top:16px"><fieldset><legend>Entro como</legend><div class="opciones"><label class="opcion"><input type="radio" name="rol" value="paciente" checked>Paciente</label><label class="opcion"><input type="radio" name="rol" value="psicologo">Psicólogo</label></div></fieldset>
+  ${nuevo ? campo("an","Nombre","text","",'autocomplete="name"') : ""}${campo("ae","Correo electrónico","email","",'autocomplete="email"')}${campo("ap","Contraseña (mínimo 6 caracteres, no uses una real)","password","",'autocomplete="off"')}
+  <button class="btn full">${nuevo ? "Crear cuenta" : "Ingresar"}</button></form>
+  <div class="tarj plana calido" style="margin-top:16px"><h3>Acceso rápido</h3><div class="fila"><button class="btn b2 sm" data-a="demo" data-v="paciente">Entrar como paciente</button><button class="btn b2 sm" data-a="demo" data-v="psicologo">Entrar como psicólogo</button></div></div></div>`;
+}
+function iniciarSesion(u) { DB.user = u; guardar(); pintarSesion(); toast("Sesión iniciada."); location.hash = u.rol === "psicologo" ? "panel" : "mis-citas"; }
+function p404() {
+  return `<div class="cont sec vacio"><svg width="240" height="160" viewBox="0 0 240 160" fill="none" stroke="#16B5BF" stroke-width="9" aria-hidden="true"><ellipse cx="55" cy="90" rx="42" ry="48"/><ellipse cx="185" cy="90" rx="42" ry="48" stroke="#FFD28D"/><path d="M108 90h6M126 90h6" stroke="#0C3B40" stroke-width="5" stroke-linecap="round"/></svg><h1>Aquí se perdió la conexión</h1><p>La página que buscas no existe o cambió de dirección.</p><div class="fila" style="justify-content:center"><a class="btn" href="#inicio">Ir al inicio</a><a class="btn b2" href="#psicologos">Ver psicólogos</a></div></div>`;
+}
+/* =====================================================================
+   23. RUTAS (location.hash): el botón Atrás funciona en todo el sitio
+   ===================================================================== */
+const MENU = [["inicio","Inicio"],["psicologos","Psicólogos"],["como-funciona","Cómo funciona"],["para-psicologos","Para psicólogos"],["mis-citas","Mis citas"],["nosotros","Nosotros"]];
+const posiciones = {};
+let rutaActual = null, avanzando = false, observador = null;
+const leerRuta = () => location.hash.replace(/^#\/?/, "") || "inicio";
+
+function vistaDe(ruta) {
+  const [a, b, c] = ruta.split("/");
+  if (a === "psicologo" && P(b)) return [P(b).nom, pPerfil(b)];
+  if (a === "reservar" && P(b)) {
+    const p = P(b);
+    if (BORR?.done && BORR.pid === p.id) { location.replace("#confirmacion/" + BORR.done); return null; }
+    if (!BORR || BORR.pid !== p.id || BORR.done) nuevoBorrador(p.id);
+    elegirPro(p.id);
+    const pedido = Math.min(4, Math.max(1, parseInt(c, 10) || 1)), n = pasoPermitido(p, pedido);
+    if (n !== pedido) { location.replace(`#reservar/${p.id}/${n}`); return null; }
+    return ["Reservar cita", pReserva(p.id, n)];
+  }
+  if (a === "confirmacion") return ["Confirmación", pConfirmacion(b)];
+  if (a === "reprogramar") return ["Reprogramar", pReprogramar(b)];
+  if (a === "legal" && Object.hasOwn(LEGAL, b)) return [LEGAL[b][0], pLegal(b)];
+  const V = {inicio:["Conecta con tu bienestar", pInicio], psicologos:["Psicólogos", pDirectorio], "mis-citas":["Mis citas", pCitas],
+    "como-funciona":["Cómo funciona", pComo], "para-psicologos":["Para psicólogos", pPara], panel:["Panel profesional", pPanel],
+    nosotros:["Nosotros", pNosotros], contacto:["Contacto", pNosotros], acceso:["Acceso", pAcceso]};
+  return Object.hasOwn(V, a) && !b ? [V[a][0], V[a][1]()] : ["Página no encontrada", p404()];
+}
+function render(mantener) {
+  const ruta = leerRuta(), cambio = ruta !== rutaActual;
+  if (cambio && rutaActual) posiciones[rutaActual] = scrollY;
+  if (["inicio","mis-citas"].includes(ruta) || ruta.startsWith("confirmacion")) buscando = false;
+  const v = vistaDe(ruta); if (!v) return;
+  const y = scrollY;
+  rutaActual = ruta;
+  cerrarModales();
+  const m = $("#main");
+  m.innerHTML = `<div class="${cambio ? "vista" : ""}">${v[1]}</div>`;
+  document.title = v[0] + " · Psiconecta";
+  const base = ruta.split("/")[0].replace("psicologo", "psicologos").replace("psicologoss", "psicologos");
+  $$("[data-menu]").forEach(a => a.getAttribute("href") === "#" + base ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  if (base === "psicologos" && ruta === "psicologos") pintarResultados();
+  if (ruta === "inicio") $("#mapa-inicio").innerHTML = zonaMapa(PSI, "", "mapa-inicio");
+  observar();
+  if (mantener || !cambio) scrollTo(0, y);
+  else {
+    scrollTo(0, !avanzando && posiciones[ruta] ? posiciones[ruta] : 0);
+    m.focus({preventScroll:true});
+    if (ruta === "contacto") $("#contacto").scrollIntoView();
+  }
+  avanzando = false;
+}
+const refrescar = () => render(true);
+function observar() {
+  observador?.disconnect();
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  observador = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("ve"); observador.unobserve(e.target); } }), {threshold:.1});
+  $$("#main .porque li, #main figure.rv, #main .pasos li").forEach(el => { el.classList.add("rv"); observador.observe(el); });
+}
+function pintarSesion() {
+  $$("[data-sesion]").forEach(a => a.textContent = DB.user ? "Mi sesión" : "Iniciar sesión");
+}
+
+/* =====================================================================
+   24. ACCIONES
+   ===================================================================== */
+const reserva = c => DB.bk.find(b => b.code === c);
+function reservar(id) { nuevoBorrador(+id); cerrarModales(); avanzando = true; const h = `#reservar/${id}/1`; location.hash === h ? render() : location.hash = h; }
+function seleccionarTab(btn) {
+  const lista = btn.closest('[role="tablist"]');
+  $$('[role="tab"]', lista).forEach(t => { const on = t === btn; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; const p = document.getElementById(t.getAttribute("aria-controls")); if (p && p.id.startsWith("p-")) p.hidden = !on; });
+}
+const A = {
+  cerrar: () => cerrarModales(),
+  menu: () => $("#cajon").showModal(),
+  restablecer: () => modal("¿Restablecer los datos?", `<p>Se borrarán las reservas, favoritos, reseñas, sesión y cambios de agenda guardados en este navegador.</p><div class="fila"><button class="btn" data-a="restablecer-ok">Sí, restablecer</button><button class="btn b2" data-a="cerrar">Cancelar</button></div>`),
+  "restablecer-ok": () => { try { localStorage.removeItem(CLAVE); } catch (e) { /* sin almacenamiento */ } DB = inicial(); BORR = null; Object.assign(UI, {f:{...FDEF}, orden:"prox", vista:"list", pag:1, comp:[], favs:false}); Object.assign(CAL, {pid:0, mes:0, f:"", h:null}); pintarSesion(); cerrarModales(); location.hash === "#inicio" ? render() : location.hash = "inicio"; toast("Datos restablecidos."); },
+  ir: d => $(d.to)?.scrollIntoView({behavior:"smooth"}),
+  carrusel: d => { const c = $("#carrusel"); c.scrollBy({left:+d.n * (c.firstElementChild.offsetWidth + 16), behavior:"smooth"}); },
+  fav: (d, b) => { const id = +d.id, on = !DB.fav.includes(id); DB.fav = on ? [...DB.fav, id] : DB.fav.filter(x => x !== id); guardar(); toast(on ? "Guardado en favoritos." : "Quitado de favoritos.");
+    if (leerRuta() === "psicologos") { pintarResultados(); $(`[data-a="fav"][data-id="${id}"]`)?.focus(); } else b.setAttribute("aria-pressed", on); },
+  reservar: d => reservar(d.id),
+  filtros: (d, b) => { UI.filtros = !UI.filtros; $("#filtros").classList.toggle("abierto", UI.filtros); b.setAttribute("aria-expanded", UI.filtros); },
+  limpiar: () => { UI.f = {...FDEF}; UI.favs = false; UI.pag = 1; refrescar(); toast("Filtros limpiados."); },
+  quitar: d => { if (d.k === "favs") UI.favs = false; else UI.f[d.k] = ""; UI.pag = 1; refrescar(); },
+  vista: d => { UI.vista = d.v; $$('[data-a="vista"]').forEach(b => b.setAttribute("aria-pressed", b.dataset.v === d.v)); pintarResultados(); },
+  pag: d => { UI.pag = +d.n; pintarResultados(); $("#cont-res").scrollIntoView({block:"center"}); $('#pag [aria-current="page"]')?.focus({preventScroll:true}); },
+  comparar: () => UI.comp.length > 1 ? modalComparar() : toast("Elige al menos 2 profesionales para comparar."),
+  vaciar: () => { UI.comp = []; $$("[data-comp]").forEach(c => c.checked = false); pintarBandeja(); },
+  "mapa-inicio": d => { const b = $('#mapa-inicio [data-l="' + d.l + '"]'), act = b.getAttribute("aria-pressed") === "true" ? "" : d.l; $("#mapa-inicio").innerHTML = zonaMapa(PSI, act, "mapa-inicio"); $(`#mapa-inicio [data-l="${d.l}"]`).focus(); },
+  "mapa-dir": d => { UI.f.lug = String(UI.f.lug) === d.l ? "" : d.l; UI.pag = 1; contarBusqueda(); $("#f-lug").value = UI.f.lug; pintarResultados(); $(`#res [data-l="${d.l}"]`)?.focus(); },
+  ubicar: (d, b) => { const v = $("#visor", b.closest(".mapa-z")); v.innerHTML = `<div class="tarj" style="margin-top:16px"><h3>${P(d.id).nom}</h3>${gmapH(P(d.id))}</div>`; v.scrollIntoView({behavior:"smooth", block:"nearest"}); },
+  dia: d => { CAL.f = d.f; CAL.h = null; pintarCal(); },
+  hora: d => { CAL.h = +d.h; error("hora", ""); pintarCal(); actualizarResumen(); },
+  mes: d => { CAL.mes = Math.min(2, Math.max(0, CAL.mes + +d.n)); pintarCal(); },
+  tab: (d, b) => seleccionarTab(b),
+  "tab-citas": d => { tabCitas = d.v; refrescar(); $("#tc-" + d.v).focus(); },
+  "tab-panel": d => { panelTab = d.v; refrescar(); $("#pt-" + d.v).focus(); },
+  colegio: d => modal("Verificar colegiatura", `<p><strong>${P(d.id).nom}</strong><br>${P(d.id).reg}</p><p>La colegiatura se consulta en el Colegio de Psicólogos del Perú con el número del profesional.</p>${URL_CPSP ? `<a class="btn" href="${URL_CPSP}" target="_blank" rel="noopener">Abrir consulta oficial</a>` : `<button class="btn" data-a="cerrar">Entendido</button>`}`),
+  whatsapp: d => modal("WhatsApp de Psiconecta", `<p class="mut">Es el canal de Psiconecta, no un número del profesional.</p><form id="f-whats" novalidate>${area("wmsg","Mensaje","", d.id ? `Hola, quiero información para reservar con ${P(d.id).nom}.` : "Hola, tengo una consulta sobre Psiconecta.")}<button class="btn">Enviar</button></form>`),
+  sala: d => modal("Sala de videollamada", `<div class="vacio oscuro" style="border-radius:16px">${ico("video")}<p>Cita ${d.c}</p><p class="mut">Aquí se abriría la videollamada a la hora reservada. No se usa tu cámara ni tu micrófono.</p></div><p class="url peq" style="margin-top:12px">${enlaceVideo(d.c)}</p>`),
+  ics: d => descargarIcs(d.c),
+  imprimir: () => window.print(),
+  cancelar: d => modalCancelar(d.c),
+  "cancelar-ok": d => { const k = reserva(d.c); k.reembolso = horasHasta(k.f, k.h) >= 24; k.st = "Cancelada"; guardar(); refrescar(); toast("Cita cancelada. El horario quedó libre."); },
+  terminar: d => { reserva(d.c).st = "Completada"; guardar(); tabCitas = "Completada"; refrescar(); toast("Cita terminada. Ya puedes calificarla."); },
+  calificar: d => modalCalificar(d.c),
+  recorrido: d => { recorrido = d.v; refrescar(); $(`[data-a="recorrido"][data-v="${d.v}"]`).focus(); },
+  plan: () => modal("Plan profesional", `<p>${soles(PLAN_PSI)} al mes.</p><button class="btn" data-a="plan-ok">Confirmar plan</button>`),
+  "plan-ok": () => { cerrarModales(); toast("Plan activado."); avanzando = true; location.hash = "panel"; },
+  modo: d => { modoAcceso = d.v; refrescar(); $(`[data-a="modo"][data-v="${d.v}"]`).focus(); },
+  demo: d => iniciarSesion(d.v === "psicologo" ? {nombre:"Psicólogo", email:"psicologo@ejemplo.pe", rol:"psicologo"} : {nombre:"Paciente", email:"paciente@ejemplo.pe", rol:"paciente"}),
+  salir: () => { DB.user = null; guardar(); pintarSesion(); refrescar(); toast("Sesión cerrada."); }
+};
+function actualizarResumen() {
+  const aside = $(".reserva > aside.resumen"); if (!aside || !leerRuta().startsWith("reservar")) return;
+  aside.outerHTML = resumenH(P(BORR.pid), BORR.mod, CAL.f, CAL.h);
+}
+
+/* =====================================================================
+   25. EVENTOS
+   ===================================================================== */
+document.addEventListener("click", e => {
+  const enlace = e.target.closest('a[href^="#"]');
+  if (enlace) {
+    avanzando = true;
+    if (enlace.dataset.esp !== undefined) { UI.f = {...FDEF, esp:enlace.dataset.esp}; UI.pag = 1; UI.favs = false; buscando = false; contarBusqueda(); }
+    if (enlace.dataset.asunto) asunto = enlace.dataset.asunto;
+    cerrarModales();
+    if (enlace.getAttribute("href") === location.hash) { e.preventDefault(); avanzando = false; location.hash === "#contacto" ? $("#contacto").scrollIntoView() : scrollTo(0, 0); }
+  }
+  const t = e.target.closest("[data-a]");
+  if (t && !t.disabled) A[t.dataset.a]?.(t.dataset, t);
+  if (e.target.tagName === "DIALOG") cerrarModales();   // clic en el fondo
+});
+let espera;
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.id === "q") { clearTimeout(espera); UI.f.q = t.value; UI.pag = 1; pintarResultados(); if (t.value.trim().length > 2) espera = setTimeout(contarBusqueda, 700); }
+  if (t.getAttribute("aria-invalid") === "true") error(t.id, "");
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.f) { UI.f[t.dataset.f] = t.value; UI.pag = 1; contarBusqueda(); pintarResultados(); }
+  if (t.id === "f-favs") { UI.favs = t.checked; UI.pag = 1; pintarResultados(); }
+  if (t.id === "orden") { UI.orden = t.value; UI.pag = 1; pintarResultados(); }
+  if (t.dataset.comp) {
+    const id = +t.dataset.comp;
+    if (t.checked && UI.comp.length >= 3) { t.checked = false; toast("Puedes comparar hasta 3 profesionales."); return; }
+    UI.comp = t.checked ? [...UI.comp, id] : UI.comp.filter(x => x !== id); pintarBandeja();
+  }
+  if (t.id === "orden-res") $("#lista-res").innerHTML = resenasH(P(t.dataset.id), t.value);
+  if (t.id === "panel-pid") { panelPid = +t.value; refrescar(); $("#panel-pid").focus(); }
+  if (t.dataset.disp !== undefined) {
+    const p = P(panelPid), h = structuredClone(horarioDe(p)), d = t.dataset.disp, hr = +t.dataset.h;
+    h[d] = t.checked ? [...new Set([...(h[d] || []), hr])].sort((a, b) => a - b) : (h[d] || []).filter(x => x !== hr);
+    DB.sched[p.id] = h; guardar(); toast("Disponibilidad actualizada.");
+  }
+  if (t.name === "mod") { BORR.mod = t.value; error("mod", ""); actualizarResumen(); }
+  if (t.name === "metodo") { BORR.metodo = t.value; $("#pago").innerHTML = camposPago(P(BORR.pid)); }
+});
+document.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, id = f.id;
+  if (id === "f-hero") { UI.f = {...FDEF, esp:$("#h-esp").value, lug:$("#h-lug").value, mod:$("#h-mod").value}; UI.pag = 1; UI.favs = false; buscando = false; contarBusqueda(); avanzando = true; location.hash = "psicologos"; }
+  if (id === "f-reserva") {
+    const n = +f.dataset.n, boton = $("button.btn", f);
+    if (n === 4) {
+      if (boton.disabled) return;
+      boton.disabled = true; boton.innerHTML = `<svg width="28" height="20" viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" class="cargando" style="min-height:0"><ellipse cx="15" cy="14" rx="11" ry="12"/><ellipse cx="25" cy="14" rx="11" ry="12"/></svg>Procesando`;
+      const ruta = location.hash;
+      setTimeout(() => { if (location.hash !== ruta || !f.isConnected) return; boton.disabled = false; boton.textContent = "Pagar " + soles(total(P(BORR.pid).base)); enviarReserva(n); }, 700);
+    } else { avanzando = true; enviarReserva(n); }
+  }
+  if (id === "f-repro") {
+    const k = reserva(f.dataset.c), p = P(k.pid);
+    if (!(CAL.h && libres(p, CAL.f).includes(CAL.h))) return error("hora", "Elige un día resaltado y luego una hora.");
+    Object.assign(k, {f:CAL.f, h:CAL.h}); guardar(); Object.assign(CAL, {f:"", h:null}); tabCitas = "Confirmada"; toast("Cita reprogramada."); location.replace("#mis-citas");
+  }
+  if (id === "f-calificar") {
+    const p = $('input[name="punt"]:checked', f);
+    if (!validar([["punt", p ? "" : "Elige una valoración."], ["publico", $("#publico").checked ? "" : "Autoriza la publicación para enviar tu reseña."]])) return;
+    const k = reserva(f.dataset.c); if (k.st !== "Completada" || k.calificada) return;
+    (DB.rev[k.pid] ||= []).push({s:+p.value, t:val("coment") || "Sin comentario escrito.", ...autor(k.nom.split(/\s+/)[0], (k.nom.split(/\s+/)[1] || k.nom)[0].toUpperCase(), hash(k.code)), d:hoy()});
+    k.calificada = true; guardar(); refrescar(); toast("Reseña publicada. El promedio se actualizó.");
+  }
+  if (id === "f-registro") {
+    const n = $$('input[name="resp"]:checked', f).length, t = +val("rt");
+    if (!validar([["rn", val("rn").length < 3 ? "Escribe tu nombre completo." : ""], ["rm", esCorreo(val("rm")) ? "" : "Escribe un correo como nombre@dominio.com."], ["resp", n >= 2 && n <= 3 ? "" : "Elige 2 o 3 especialidades."], ["rc", /^\d{4,6}$/.test(val("rc")) ? "" : "Escribe de 4 a 6 dígitos."], ["rt", t >= 60 && t <= 150 ? "" : "La tarifa va de S/ 60 a S/ 150."], ["rl", val("rl") ? "" : "Selecciona tu distrito o ciudad."], ["rmo", val("rmo") ? "" : "Selecciona una modalidad."], ["rd", val("rd").length < 40 ? "Escribe al menos 40 caracteres." : ""], ["rf", $("#rf").files.length ? "" : "Adjunta tu constancia."], ["rok", $("#rok").checked ? "" : "Acepta los términos para continuar."]])) return;
+    DB.reqs.push({n:val("rn"), l:val("rl")}); guardar(); f.reset(); toast("Solicitud enviada. Estado: en revisión.");
+  }
+  if (id === "f-contacto") {
+    if (!validar([["cno", val("cno").length < 3 ? "Escribe tu nombre." : ""], ["cem", esCorreo(val("cem")) ? "" : "Escribe un correo como nombre@dominio.com."], ["cme", val("cme").length < 10 ? "Escribe al menos 10 caracteres." : ""]])) return;
+    f.reset(); asunto = "Consulta general"; toast("Mensaje recibido.");
+  }
+  if (id === "f-reclamo") {
+    if (!validar([["ln", val("ln").length < 3 ? "Escribe tu nombre completo." : ""], ["ld", /^\d{8,12}$/.test(val("ld")) ? "" : "Escribe de 8 a 12 dígitos."], ["le", esCorreo(val("le")) ? "" : "Escribe un correo como nombre@dominio.com."], ["lt", val("lt") ? "" : "Selecciona reclamo o queja."], ["lx", val("lx").length < 20 ? "Escribe al menos 20 caracteres." : ""]])) return;
+    const c = `RC-${hoy().slice(0, 4)}-${String(hash(Date.now()) % 10000).padStart(4, "0")}`; f.reset();
+    modal("Registro recibido", `<p>Código: <span class="codigo">${c}</span></p><p>Guarda este código.</p><button class="btn" data-a="cerrar">Entendido</button>`);
+  }
+  if (id === "f-acceso") {
+    const nuevo = modoAcceso === "crear";
+    if (!validar([...(nuevo ? [["an", val("an").length < 2 ? "Escribe tu nombre." : ""]] : []), ["ae", esCorreo(val("ae")) ? "" : "Escribe un correo como nombre@dominio.com."], ["ap", $("#ap").value.length >= 6 ? "" : "Usa 6 caracteres o más."]])) return;
+    const email = val("ae"); iniciarSesion({nombre:nuevo ? val("an") : email.split("@")[0], email, rol:$('input[name="rol"]:checked', f).value});
+  }
+  if (id === "f-whats") { if (!val("wmsg")) return error("wmsg", "Escribe un mensaje."); cerrarModales(); toast("Mensaje enviado a Psiconecta."); }
+});
+/* Pestañas con flechas del teclado */
+document.addEventListener("keydown", e => {
+  const t = e.target.closest?.('[role="tab"]'); if (!t || !["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return;
+  e.preventDefault();
+  const l = $$('[role="tab"]', t.parentElement), i = l.indexOf(t);
+  const n = l[e.key === "Home" ? 0 : e.key === "End" ? l.length - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + l.length) % l.length];
+  const id = n.id; n.click(); document.getElementById(id)?.focus();
+});
+$("#saltar").addEventListener("click", () => { $("#main").focus(); $("#main").scrollIntoView(); });
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+addEventListener("hashchange", () => render());
+pintarSesion();
+render();
+evitarFotosRepetidas();
+
+</script>
+</body>
+</html>
